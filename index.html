@@ -1,496 +1,142 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Valise">
-<meta name="theme-color" content="#44546A">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC60lEQVR4nO3dwW3UQBiA0QRRRhqgD+iAKhDijCgA5YwQzVAIDaQQDlwQyqd4k52xGb933mit8be/413Lvn37/sMNPObV3hvAcYmDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA7S6703YIhv91/mv+mnz1/nv+lQt4vdvGWXLP62UiJLHVZ2L+Mg23At68RxnL1ynC15oUXiONr+ONr2PM8icTDCCnEc82N6zK26yApxMMia33P8Me2scoEh8SiTgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQO0p5Xn6/6S/fV7XVF+w5xaOLZJlcy+7CijJeYvHrzJocsrmjOCJk0OZRxXXPWc0Ycyhhhwqo6lSUNj8PYGGf02o6NQxmjDV1hhxWSOEgD43BMmWPcOpscJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEFa+akJT3rzcLflZb/uHkZvyTGdd3JsLOOiVy7mpHFcur/P2cdJ42ALcZDEQVrtceUb/fz449I/eff9dAtlcpDEQRIHSRwkcZDEQRp4Knvkm7c84+vwI//8NuietSYHSRwkcZDEQRIH6aRxXHrqceRTlXFOGsfNJfv7nGXcnPwC49Pu9Y3OOzl4kjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIA+MYdF8A/jFunU0OkjhIY+NwZBlt6AoPnxz6GGf02jqskGbEYXiMMGFVJ00OfVzXnPWc/dSEI99/8r8w82M2+38OI+QlJq/ens9bMUU22usTddKH8bCFU1mSOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEi/AUbLbfLcqq1xAAAAAElFTkSuQmCC">
-<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC60lEQVR4nO3dwW3UQBiA0QRRRhqgD+iAKhDijCgA5YwQzVAIDaQQDlwQyqd4k52xGb933mit8be/413Lvn37/sMNPObV3hvAcYmDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA7S6703YIhv91/mv+mnz1/nv+lQt4vdvGWXLP62UiJLHVZ2L+Mg23At68RxnL1ynC15oUXiONr+ONr2PM8icTDCCnEc82N6zK26yApxMMia33P8Me2scoEh8SiTgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQO0p5Xn6/6S/fV7XVF+w5xaOLZJlcy+7CijJeYvHrzJocsrmjOCJk0OZRxXXPWc0Ycyhhhwqo6lSUNj8PYGGf02o6NQxmjDV1hhxWSOEgD43BMmWPcOpscJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEFa+akJT3rzcLflZb/uHkZvyTGdd3JsLOOiVy7mpHFcur/P2cdJ42ALcZDEQVrtceUb/fz449I/eff9dAtlcpDEQRIHSRwkcZDEQRp4Knvkm7c84+vwI//8NuietSYHSRwkcZDEQRIH6aRxXHrqceRTlXFOGsfNJfv7nGXcnPwC49Pu9Y3OOzl4kjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIA+MYdF8A/jFunU0OkjhIY+NwZBlt6AoPnxz6GGf02jqskGbEYXiMMGFVJ00OfVzXnPWc/dSEI99/8r8w82M2+38OI+QlJq/ens9bMUU22usTddKH8bCFU1mSOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEi/AUbLbfLcqq1xAAAAAElFTkSuQmCC">
-<title>Valise</title>
-<style>
-:root{
-  --bg:#f2f4f7;--card:#fff;--tx:#1c2430;--mut:#6b7686;--line:#dfe4ea;
-  --pri:#44546A;--pri2:#D6DCE4;--ok:#1e8e4e;--okbg:#e2f5ea;--ko:#c0392b;--kobg:#fdeaea;--acc:#2f6fed;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#10141a;--card:#1a212b;--tx:#e8edf3;--mut:#93a0b2;--line:#2b3542;
-  --pri:#8fa3bf;--pri2:#26303d;--ok:#5fd38d;--okbg:#17352530;--ko:#ff8b7e;--kobg:#3d1f1f80;--acc:#6c9bff;}
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:10;background:var(--pri);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
-@media (prefers-color-scheme:dark){header{background:#26303d}}
-.top{display:flex;gap:8px;align-items:center}
-.top select{flex:1;min-width:0;font-size:17px;font-weight:600;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:8px 10px}
-.top select option{color:#000}
-.ib{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:10px;width:40px;height:38px;font-size:18px}
-.prog{margin-top:10px;display:flex;align-items:center;gap:10px;font-size:13px}
-.bar{flex:1;height:10px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:#6fe3a0;transition:width .25s}
-nav{display:flex;gap:6px;margin-top:10px}
-nav button{flex:1;border:0;border-radius:10px;padding:9px;font-size:15px;font-weight:600;background:rgba(255,255,255,.12);color:#fff}
-nav button.on{background:#fff;color:var(--pri)}
-main{padding:12px;max-width:760px;margin:0 auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
-.card h3{margin:0;padding:12px 14px;font-size:15px;color:var(--pri);background:var(--pri2)}
-.f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
-.f:first-of-type{border-top:0}
-.f label{font-size:15px}
-.f select,.f input[type=number]{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--tx);min-width:96px}
-.f input[type=range]{flex:1;max-width:160px}
-.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-.seg button{border:0;background:var(--bg);color:var(--tx);padding:8px 16px;font-size:15px}
-.seg button.on{background:var(--acc);color:#fff;font-weight:700}
-.meteo{display:flex;gap:6px}
-.meteo select{min-width:0;padding:8px 4px}
-.lbl{display:flex;align-items:center;gap:8px}
-.big{font-size:22px;line-height:1;min-width:26px;text-align:center}
-.em{margin-right:6px}
-.card h3 .em{margin-right:8px}
-.cat>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:13px 14px;font-weight:700;color:var(--pri);background:var(--pri2)}
-.cat>summary::-webkit-details-marker{display:none}
-.cat>summary .c{font-weight:500;font-size:13px;color:var(--mut)}
-.row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
-.row .n{font-size:16px}
-.row .n small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
-.ctrl{display:flex;align-items:center;gap:6px;justify-self:end}
-.st{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font-size:22px;line-height:1}
-.q{min-width:34px;text-align:center;font-weight:700;font-size:18px}
-.need{border:1px dashed var(--line);background:transparent;color:var(--mut);border-radius:8px;padding:6px 8px;font-size:13px;min-width:50px}
-.v{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font-weight:700;font-size:15px}
-.v.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.badge{font-size:11px;font-weight:800;padding:3px 7px;border-radius:7px;margin-left:6px;vertical-align:middle}
-.badge.ok{background:var(--okbg);color:var(--ok)}
-.badge.ko{background:var(--kobg);color:var(--ko)}
-.row.sub .n{color:var(--mut)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
-.tools button,.btn{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:10px;padding:10px 12px;font-size:14px}
-.btn.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-.eff{padding:10px 14px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
-.hide{display:none!important}
-.empty{text-align:center;color:var(--mut);padding:30px 10px}
-.filt{margin:2px 0 6px}
-.filt .seg button{flex:1;padding:10px 6px;font-size:14px}
-.hint{font-size:12.5px;color:var(--mut);padding:2px 2px 10px}
-
-.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
-.sheet .box{background:var(--card);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
-.sheet .box h4{margin:2px 4px 6px;font-size:15px;color:var(--mut);font-weight:600}
-.sheet .box button{border:1px solid var(--line);background:var(--bg);color:var(--tx);border-radius:12px;padding:14px;font-size:16px;text-align:left}
-.sheet .box button.danger{color:var(--ko)}
-.sheet .box button.cancel{text-align:center;font-weight:600;margin-top:4px}
-.sheet .box small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
-</style>
-</head>
-<body>
-<header>
-  <div class="top">
-    <select id="tripSel" aria-label="Voyage"></select>
-    <button class="ib" id="tripNew" title="Nouveau voyage">＋</button>
-    <button class="ib" id="tripMenu" title="Plus">⋯</button>
-  </div>
-  <div class="prog"><div class="bar"><i id="bar"></i></div><span id="pct">0 %</span></div>
-  <nav>
-    <button id="t1" class="on">🗓️ Voyage</button>
-    <button id="t2">🧳 Valise</button>
-  </nav>
-</header>
-
-<main>
-  <section id="vParams"></section>
-  <section id="vList" class="hide"></section>
-</main>
-
-<div id="sheet" class="sheet hide"><div class="box" id="sheetBox"></div></div>
-<input type="file" id="fileIn" accept=".json,application/json" class="hide">
-
-<script>
-/* ===== Règles de calcul (reprises de valise.xlsx) ===== */
-//#RULES-START
-const up=Math.ceil, down=Math.floor;
-function eff(p){
-  // Hypothèse : jours (limités par la machine à laver si oui) + 2 jours de marge (8 j -> 10 j)
-  const base = p.machine==="O" ? Math.min(p.jours, p.joursMachine) : p.jours;
-  return base + 2;
-}
-function ctx(p){
-  const d=eff(p), m=[p.m1,p.m2,p.m3];
-  return {p,d,has:w=>m.includes(w),
-    cold:(p.saison==="Hiver"||p.saison==="Automne"),
-    warm:(p.saison==="Été"||p.saison==="Printemps")};
-}
-/* Chaque item : [id, nom, règle, type]. règle = nombre fixe ou fonction(c)->nombre. null = manuel (0 par défaut) */
-const CATS=[
-{k:"Vêtements",items:[
- ["slips","Slips",c=>up(c.d*1.3)],
- ["ch_hautes","Chaussettes (hautes)",c=>c.cold?up(c.d*1.5):up(c.d/2)],
- ["ch_basses","Chaussettes (basses)",c=>c.warm?up(c.d*1.2):up(c.d/3)],
- ["ch_chaudes","Chaussettes (chaudes)",null],
- ["ts_tot","T-shirts (total)",null,"total"],
- ["ts","T-shirts",c=>down(c.d*1.3)-down((c.get("ts_marche")+c.get("polo"))/2),"sub"],
- ["ts_sport","T-shirts sport",c=>c.p.sport==="O"?down(c.d/3):0,"sub"],
- ["ts_marche","T-shirts marche",c=>c.p.rando==="O"?down(c.d/3):0,"sub"],
- ["polo","Polo",c=>up(c.p.style*c.d/30),"sub"],
- ["chemises","Chemises",c=>up(c.p.style*c.d/15)],
- ["hoodies","Pulls (hoodies)",c=>c.has("Pluie")?up(c.d/3.5):1],
- ["pulls_chauds","Pulls (chauds)",c=>c.cold?down(c.d/2.5):0],
- ["pulls_v","Pulls (cols en V)",c=>c.cold?down(c.get("chemises")/3):0],
- ["pantalons","Pantalons",c=>c.cold?up(c.d/2.5):2],
- ["shorts","Shorts",c=>c.p.saison==="Été"?up(c.d/2.5):(c.has("Soleil")?2:0)],
- ["shorts_sport","Shorts sport",c=>c.p.sport==="O"?up(c.d/3):0],
- ["shorts_plage","Shorts de plage",c=>c.p.mer==="O"?2:(c.p.piscine==="O"?1:0)],
- ["maillot","Maillot",c=>(c.p.mer==="O"||c.p.piscine==="O")?1:0],
- ["casquettes","Casquettes/chapeaux",c=>(c.warm||c.has("Soleil"))?1:0],
- ["chaussures","Chaussures",2],
- ["pyjamas","Pyjamas",1],
- ["kw","KW",c=>c.has("Pluie")?1:0],
- ["echarpes","Écharpes",c=>(c.p.saison==="Hiver"||c.has("Neige"))?1:0],
- ["bonnet","Bonnet",c=>(c.p.saison==="Hiver"||c.has("Neige"))?1:0],
- ["veste_ski","Veste ski",null],
- ["veste_gore","Veste Gore tex",null],
- ["buff","Buff",null]
-]},
-{k:"Accessoires",items:[
- ["parapluie","Parapluie",c=>c.has("Pluie")?1:0],
- ["tongs","Tongs",1],
- ["ess_bain","Essuie bain",1],
- ["ess_plage","Essuie de plage",c=>c.p.mer==="O"?1:0],
- ["ceinture","Ceinture",c=>c.get("chaussures")],
- ["lunettes","Lunettes",1],
- ["l_soleil","Lunettes de soleil",1],
- ["l_corr","Lunettes de soleil (correction)",1],
- ["cous_avion","Coussin avion",c=>c.p.avion==="O"?1:0],
- ["coussin","Coussin",1],
- ["bic","Bic",1],
- ["papier","Papier",1],
- ["guide","Guide voyage",1],
- ["lampe","Lampe de poche",1],
- ["drap","Drap de sac",c=>c.p.camping==="O"?1:0],
- ["sac_couch","Sac de couchage",c=>c.p.camping==="O"?1:0],
- ["livres","Livres/Kindle",null]
-]},
-{k:"Technologies",items:[
- ["ordi","Ordinateur",1],
- ["ch_ordi","Chargeur ordinateur",c=>c.get("ordi")],
- ["ch_tel","Chargeur téléphone",1],
- ["batterie","Batterie externe",1],
- ["photo","Accessoires photo",null],
- ["rasoir","Rasoir",c=>c.p.jours>6?1:0],
- ["ecout_jack","Écouteurs et double jack",1],
- ["adaptateur","Adaptateur pour prise de courant",c=>c.p.prises==="N"?1:0],
- ["casque","Écouteurs/casque",1]
-]},
-{k:"Pharmacie",items:[
- ["brosse","Brosse à dents",1],
- ["dentifrice","Dentifrice",1],
- ["deo","Déodorant",1],
- ["lentilles","Lentilles de contact",c=>c.p.jours+2],
- ["coupe_ongles","Coupe-ongles",c=>c.p.jours>6?1:0],
- ["parfum","Parfum",1],
- ["gel","Gel pour cheveux",1],
- ["coton","Coton-tiges",c=>c.p.jours>7?1:0],
- ["savon","Savon (gel douche)",1],
- ["desinf_main","Désinfectant main",c=>c.p.pandemie==="O"?1:0],
- ["shampoing","Shampoing",1],
- ["dafalgan","Dafalgan",1],
- ["enterol","Enterol",1],
- ["creme_sol","Crème solaire",1],
- ["apres_sol","Après-solaire",1],
- ["boules","Boules quies",2],
- ["mouchoirs","Mouchoirs en papier",3],
- ["anti_moust","Anti-moustique",1],
- ["preserv","Préservatifs",null],
- ["masque_dormir","Masque pour dormir",1],
- ["desinf","Désinfectant",1],
- ["creme","Crème",null],
- ["lessive","Poudre à lessiver",1],
- ["sparadraps","Sparadraps",null]
-]},
-{k:"Portefeuille",items:[
- ["id","ID",1],
- ["billets","Billets d'avion",c=>c.p.avion==="O"?1:0],
- ["reservations","Réservations",null]
-]},
-{k:"Nourriture et boissons",items:[
- ["eau","Bouteilles d'eau/gourdes",c=>c.p.voiture==="O"?4:1],
- ["soft","Soft",c=>c.p.voiture==="O"?4:0],
- ["snack","Snack",1],
- ["chewing","Chewing gum",1]
-]},
-{k:"Autres",items:[
- ["corona","Masques Corona",c=>c.p.pandemie==="O"?3:0],
- ["cash","Cash",null]
-]}
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#172e43"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ma Valise"><title>Ma Valise V3</title><style>
+:root{--bg:#f3f7f8;--card:#fff;--ink:#172e43;--mut:#617684;--line:#dce6e9;--teal:#087f80;--pale:#e6f5f2;--gold:#ffbf69;--red:#b43d40}*{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%;touch-action:manipulation}body{margin:0;padding-bottom:35px}button,input,select{font:inherit;font-size:16px}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #4babe0;outline-offset:2px}.hero{background:linear-gradient(135deg,#172e43,#116a73);color:white;padding:calc(env(safe-area-inset-top) + 20px) 18px 22px;border-radius:0 0 28px 28px}.wrap{max-width:760px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase;opacity:.8}.hero h1{font-size:28px;margin:7px 0 12px}.top{display:flex;gap:9px;align-items:center}.top select{min-width:0;flex:1;background:#ffffff1e;border:1px solid #ffffff55;color:white;padding:12px;border-radius:12px}.top select option{color:#172e43}.hero button{background:#ffffff22;border:1px solid #ffffff55;color:white;border-radius:12px;padding:10px 13px;min-height:46px}.progress{height:10px;background:#ffffff33;border-radius:20px;overflow:hidden;margin:17px 0 8px}.progress div{height:100%;background:#79e1c6;width:0%;transition:width .2s}.meta{font-size:13px;display:flex;justify-content:space-between;opacity:.94}.tabs{display:flex;gap:7px;margin:14px 14px 0}.tabs button{flex:1;border:0;border-radius:13px;padding:13px 6px;background:#e4eaec;color:var(--ink);font-weight:700}.tabs button.active{background:var(--ink);color:white}main{padding:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px;margin-bottom:13px;box-shadow:0 3px 14px #183d4810}.card h2{font-size:17px;margin:0 0 13px}.field{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:11px 0;min-height:56px}.field:first-of-type{border-top:0}.field label{font-weight:550}.field input[type=number]{width:76px}.field input[type=text]{width:55%}.field select,.field input:not([type=range]){background:#f6f9fa;border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}.field select{max-width:58%}.weather{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.weather label{font-size:12px;color:var(--mut)}.weather select{width:100%;padding:9px 3px;border:1px solid var(--line);border-radius:10px;background:#f6f9fa}.toggle{display:flex;gap:6px}.toggle button{border:1px solid var(--line);background:#f4f7f8;border-radius:10px;min-width:52px;min-height:44px}.toggle .chosen{background:var(--teal);color:white;border-color:var(--teal)}.hint{color:var(--mut);font-size:13px;line-height:1.5}.styleline{display:flex;gap:12px;align-items:center}.styleline input{flex:1;min-width:80px;accent-color:var(--teal)}.styleline strong{min-width:130px;font-size:14px}.primary{background:var(--teal);color:white;border:0;border-radius:12px;padding:13px 17px;min-height:46px;font-weight:700}.secondary{background:#eff6f6;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}.rowtools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.filters{display:flex;gap:5px;background:#e7eff0;border-radius:14px;padding:5px;margin-bottom:10px}.filters button{flex:1;border:0;background:transparent;border-radius:10px;padding:11px 5px;font-size:14px}.filters button.active{background:white;box-shadow:0 1px 6px #102c351a;font-weight:700}.search{width:100%;padding:13px;border:1px solid var(--line);border-radius:13px;background:white;margin-bottom:10px}.category{padding:0;overflow:hidden}.category summary{list-style:none;background:var(--pale);padding:15px;display:flex;justify-content:space-between;gap:8px;font-weight:750;cursor:pointer}.category summary::-webkit-details-marker{display:none}.category summary small{color:var(--mut);font-weight:500}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 13px;border-top:1px solid var(--line)}.itemname{flex:1;min-width:0;font-size:14px;font-weight:600}.itemname small{display:block;font-size:12px;color:var(--mut);font-weight:400;margin-top:4px}.controls{display:flex;gap:5px;align-items:center}.controls button{min-width:40px;height:44px;border:1px solid var(--line);border-radius:11px;background:#f3f8f8;color:var(--ink);font-size:19px}.controls input{width:48px;height:44px;text-align:center;border:1px solid var(--line);border-radius:10px;background:white;padding:2px;font-size:17px}.controls .done{background:#e3f6ed;color:#176c47}.controls .done.active{background:#087f80;color:white}.badge{font-size:11px;padding:3px 7px;border-radius:6px;display:inline-block;margin-top:4px;background:#e9f0f1;color:#4d6370}.badge.complete{background:#dcf7e7;color:#126d43}.badge.partial{background:#fff1d9;color:#86540d}.badge.todo{background:#fbe6e6;color:#9b3333}.add{width:100%;background:none;border:0;color:var(--teal);padding:13px;font-weight:700}.empty{text-align:center;color:var(--mut);padding:20px}.hidden{display:none!important}.menu{position:fixed;inset:0;background:#102a3c99;display:flex;align-items:flex-end;z-index:30}.menu>div{width:100%;max-width:760px;margin:0 auto;background:white;border-radius:22px 22px 0 0;padding:22px 16px calc(20px + env(safe-area-inset-bottom))}.menu button{display:block;width:100%;text-align:left;margin:8px 0}.notice{background:#fff7e7;border:1px solid #f2dba8;padding:12px;border-radius:12px;font-size:13px;margin:12px 0}.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.template-grid button{padding:14px 8px;border-radius:13px;border:1px solid var(--line);background:#f7fafb;min-height:68px}.foot{font-size:12px;color:var(--mut);text-align:center;padding:12px}@media(max-width:380px){.controls{gap:3px}.controls button{min-width:35px}.controls input{width:42px}.item{padding:11px 8px}.itemname{font-size:13px}.weather{grid-template-columns:1fr 1fr 1fr}.hero h1{font-size:25px}}@media(prefers-color-scheme:dark){:root{--bg:#101e27;--card:#1b2c37;--ink:#e8f3f5;--mut:#a8bec9;--line:#38505c;--pale:#243f42}.tabs button,.filters,.secondary,.controls button,.field select,.field input:not([type=range]),.weather select,.search,.controls input,.template-grid button,.menu>div{background:#223541;color:var(--ink)}.filters button.active{background:#42606b}.hero{background:linear-gradient(135deg,#152936,#145c62)}.badge{color:#243b42}.notice{background:#403923;color:#f6e3ba;border-color:#685a34}}
+</style></head><body><header class="hero"><div class="wrap"><div class="eyebrow">Ton compagnon de voyage</div><h1>🧳 Ma Valise <span style="font-size:13px;opacity:.75">V3</span></h1><div class="top"><select id="trip" aria-label="Choisir un voyage"></select><button id="new" title="Nouveau voyage">＋</button><button id="menuBtn" title="Options">⋯</button></div><div class="progress"><div id="progress"></div></div><div class="meta"><span id="count">0 / 0 articles</span><span id="percent">0 %</span></div></div></header><div class="wrap"><nav class="tabs"><button data-tab="trip" class="active">🌍 Voyage</button><button data-tab="bag">🧳 Valise</button><button data-tab="models">✨ Modèles</button></nav><main><section id="tripView"></section><section id="bagView" class="hidden"></section><section id="modelsView" class="hidden"></section></main><div class="foot">Sauvegarde locale automatique · Export iCloud manuel</div></div><input id="importFile" type="file" accept=".json,application/json" class="hidden"><div id="menu" class="menu hidden"><div><h2>Mes voyages et sauvegardes</h2><button class="secondary" id="export">📤 Exporter tous les voyages vers Fichiers / iCloud</button><button class="secondary" id="import">📥 Importer un fichier JSON depuis iCloud</button><button class="secondary" id="duplicate">📋 Dupliquer le voyage</button><button class="secondary" id="delete">🗑️ Supprimer le voyage</button><button class="secondary" id="close">Fermer</button><p class="hint">L'import conserve les nouveaux voyages et compare la date de modification des voyages existants. Il ne fusionne pas les changements simultanés d'un même voyage.</p></div></div><script>
+const KEY='valise.v1',SCHEMA=3;const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const clamp=(x,min,max)=>Math.max(min,Math.min(max,Number.isFinite(+x)?Math.round(+x):min));const up=Math.ceil;const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const defaults=()=>({jours:5,saison:'Été',m1:'Soleil',m2:'Soleil',m3:'Nuage',style:2,sport:'N',rando:'N',mer:'N',piscine:'N',camping:'N',avion:'N',voiture:'O',machine:'N',joursMachine:7,prises:'O',pandemie:'N',accompagne:'N',trajet:'O'});
+const makeTrip=(name='Mon voyage')=>({id:'t'+Date.now()+Math.random().toString(36).slice(2,7),name,params:defaults(),packed:{},v:{},override:{},custom:[],closed:{},updatedAt:Date.now()});
+const templates=[['🏖️','Vacances à la mer',{mer:'O',piscine:'O',saison:'Été',m1:'Soleil',m2:'Soleil',m3:'Nuage'}],['🏙️','City-trip',{voiture:'N',avion:'O',style:4}],['🥾','Randonnée',{rando:'O',sport:'O',m2:'Pluie'}],['⛺','Camping',{camping:'O',rando:'O',prises:'N'}],['💼','Déplacement professionnel',{style:7,avion:'O',voiture:'N'}],['❄️','Ski',{saison:'Hiver',sport:'O',m1:'Neige',m2:'Neige',m3:'Nuage'}]];
+const styles=['🩴 Chaussettes-claquettes','🩳 Plage tranquille','👕 Décontracté','👟 Casual','👖 Soigné sans effort','👔 Smart casual','🧥 Bien habillé','✨ Chic','🎩 Très chic','🤵 Gala','👑 Grand gala'];
+// [id,nom,categorie,besoin,emoji,condition] ; besoins = total à prévoir, puis déduction des vêtements portés.
+const items=[
+['slips','Slips','👕 Vêtements',c=>c.d+2+(c.sport?Math.max(1,up(c.d/3)):0),'🩲','wear'],
+['ch_hautes','Chaussettes hautes','👕 Vêtements',c=>c.cold?c.d+2+(c.sport?up(c.d/3):0):0,'🧦','wear'],
+['ch_basses','Chaussettes basses','👕 Vêtements',c=>c.cold?0:c.d+2+(c.sport?up(c.d/3):0),'🧦','wear'],
+['ch_chaudes','Chaussettes chaudes','👕 Vêtements',c=>c.snow?2:0,'🧦'],
+['ts','T-shirts','👕 Vêtements',c=>up(c.d*.8)+(c.sport?1:0),'👕','wear'],
+['ts_sport','T-shirts sport','👕 Vêtements',c=>c.sport?up(c.d/3):0,'🎽'],
+['ts_marche','T-shirts marche','👕 Vêtements',c=>c.rando?up(c.d/3):0,'🥾'],
+['polo','Polos','👕 Vêtements',c=>c.style>=3?up(c.d*(c.style-2)/16):0,'👕'],
+['chemises','Chemises','👕 Vêtements',c=>c.style>=5?up(c.d*(c.style-4)/13):0,'👔'],
+['hoodies','Pulls / hoodies','👕 Vêtements',c=>c.cold?up(c.d/4):c.rain?1:0,'🧥','wear'],
+['pulls_chauds','Pulls chauds','👕 Vêtements',c=>c.cold?up(c.d/5):0,'🧶'],
+['pulls_v','Pulls cols en V','👕 Vêtements',c=>c.style>=7&&c.cold?1:0,'🧶'],
+['pantalons','Pantalons','👕 Vêtements',c=>Math.max(1,up(c.d/4)),'👖','wear'],
+['shorts','Shorts','👕 Vêtements',c=>c.warm?Math.max(2,up(c.d/3)):0,'🩳','wear'],
+['shorts_sport','Shorts sport','👕 Vêtements',c=>c.sport?up(c.d/3):0,'🏃'],
+['shorts_plage','Shorts de plage','👕 Vêtements',c=>c.mer?2:c.piscine?1:0,'🏖️'],
+['maillot','Maillot de bain','👕 Vêtements',c=>c.mer||c.piscine?(c.d>=7?2:1):0,'🩱'],
+['casquettes','Casquette / chapeau','👕 Vêtements',c=>c.sun?1:0,'🧢'],
+['chaussures','Chaussures (paire)','👕 Vêtements',c=>c.rando?2:1,'👟','wear'],
+['pyjamas','Pyjama','👕 Vêtements',c=>c.d>7?2:1,'🌙'],
+['kw','Coupe-vent','👕 Vêtements',c=>c.rain?1:0,'🌦️'],
+['echarpes','Écharpe','👕 Vêtements',c=>c.cold?1:0,'🧣'],
+['bonnet','Bonnet','👕 Vêtements',c=>c.snow||c.cold?1:0,'🧶'],
+['veste_ski','Veste de ski','👕 Vêtements',c=>c.snow?1:0,'🎿'],
+['veste_gore','Veste imperméable','👕 Vêtements',c=>c.rando&&c.rain?1:0,'🧥'],
+['buff','Buff','👕 Vêtements',c=>c.snow||c.rando?1:0,'🧣'],
+['parapluie','Parapluie','🎒 Accessoires',c=>c.rain?1:0,'☂️'],
+['tongs','Tongs','🎒 Accessoires',c=>c.mer||c.piscine?1:0,'🩴'],
+['ess_bain','Essuie bain','🎒 Accessoires',1,'🛁'],
+['ess_plage','Essuie de plage','🎒 Accessoires',c=>c.mer?1:0,'🏖️'],
+['ceinture','Ceinture','🎒 Accessoires',1,'🧷'],
+['lunettes','Lunettes','🎒 Accessoires',1,'👓'],
+['l_soleil','Lunettes de soleil','🎒 Accessoires',c=>c.sun?1:0,'🕶️'],
+['l_corr','Lunettes de soleil (correction)','🎒 Accessoires',0,'🕶️'],
+['cous_avion','Coussin avion','🎒 Accessoires',c=>c.avion?1:0,'✈️'],
+['coussin','Coussin','🎒 Accessoires',c=>c.camping?1:0,'🛏️'],
+['bic','Stylo','🎒 Accessoires',1,'🖊️'],
+['papier','Carnet / papier','🎒 Accessoires',0,'📓'],
+['guide','Guide voyage','🎒 Accessoires',0,'🗺️'],
+['lampe','Lampe de poche','🎒 Accessoires',c=>c.camping?1:0,'🔦'],
+['drap','Drap de sac','🎒 Accessoires',c=>c.camping?1:0,'🛏️'],
+['sac_couch','Sac de couchage','🎒 Accessoires',c=>c.camping?1:0,'🏕️'],
+['livres','Livres / liseuse','🎒 Accessoires',1,'📚'],
+['linge_sale','Sac pour linge sale','🎒 Accessoires',1,'🧺'],
+['cadenas','Cadenas de bagage','🎒 Accessoires',c=>c.avion?1:0,'🔒'],
+['etiquette','Étiquette de bagage','🎒 Accessoires',c=>c.avion?1:0,'🏷️'],
+['rangement','Sacs de rangement','🎒 Accessoires',1,'🧳'],
+['sac_plage','Sac de plage','🎒 Accessoires',c=>c.mer?1:0,'🏖️'],
+['chauss_eau','Chaussures d’eau','🎒 Accessoires',c=>c.mer?1:0,'🩴'],
+['lun_nat','Lunettes de natation','🎒 Accessoires',c=>c.piscine?1:0,'🥽'],
+['pochette','Pochette étanche','🎒 Accessoires',c=>c.mer?1:0,'📱'],
+['sac_rando','Petit sac à dos','🎒 Accessoires',c=>c.rando?1:0,'🎒'],
+['batons','Bâtons de marche','🎒 Accessoires',c=>c.rando?1:0,'🥾'],
+['matelas','Matelas de camping','🎒 Accessoires',c=>c.camping?1:0,'⛺'],
+['frontale','Lampe frontale','🎒 Accessoires',c=>c.camping||c.rando?1:0,'🔦'],
+['microfibre','Serviette microfibre','🎒 Accessoires',c=>c.camping?1:0,'🧺'],
+['ordi','Ordinateur','🔌 Technologies',1,'💻'],
+['ch_ordi','Chargeur ordinateur','🔌 Technologies',1,'🔌'],
+['ch_tel','Chargeur téléphone / câble','🔌 Technologies',1,'🔋'],
+['batterie','Batterie externe','🔌 Technologies',1,'🔋'],
+['photo','Accessoires photo','🔌 Technologies',0,'📷'],
+['rasoir','Rasoir','🔌 Technologies',c=>c.d>6?1:0,'🪒'],
+['ecout_jack','Écouteurs / double jack','🔌 Technologies',c=>c.avion?1:0,'🎧'],
+['adaptateur','Adaptateur prise électrique','🔌 Technologies',c=>c.prises?0:1,'🔌'],
+['casque','Casque / écouteurs','🔌 Technologies',1,'🎧'],
+['multiprise','Multiprise','🔌 Technologies',1,'🔌'],
+['montre','Chargeur montre connectée','🔌 Technologies',0,'⌚'],
+['support_tel','Support téléphone','🔌 Technologies',0,'📱'],
+['brosse','Brosse à dents','💊 Toilette & santé',1,'🪥'],
+['dentifrice','Dentifrice','💊 Toilette & santé',1,'🦷'],
+['deo','Déodorant','💊 Toilette & santé',1,'🧴'],
+['lentilles','Lentilles de contact','💊 Toilette & santé',c=>c.d+2,'👁️'],
+['coupe_ongles','Coupe-ongles','💊 Toilette & santé',c=>c.d>6?1:0,'✂️'],
+['parfum','Parfum','💊 Toilette & santé',1,'🌸'],
+['gel','Gel cheveux','💊 Toilette & santé',1,'🧴'],
+['coton','Coton-tiges','💊 Toilette & santé',1,'🧴'],
+['savon','Gel douche','💊 Toilette & santé',1,'🧼'],
+['desinf_main','Gel hydroalcoolique','💊 Toilette & santé',0,'🧴'],
+['shampoing','Shampoing','💊 Toilette & santé',1,'🧴'],
+['dafalgan','Dafalgan','💊 Toilette & santé',1,'💊'],
+['enterol','Enterol','💊 Toilette & santé',1,'💊'],
+['creme_sol','Crème solaire','💊 Toilette & santé',c=>c.sun||c.mer?1:0,'☀️'],
+['apres_sol','Après-soleil','💊 Toilette & santé',c=>c.mer?1:0,'🧴'],
+['boules','Boules Quies','💊 Toilette & santé',2,'😴'],
+['mouchoirs','Mouchoirs','💊 Toilette & santé',2,'🤧'],
+['anti_moust','Anti-moustique','💊 Toilette & santé',c=>c.camping||c.mer?1:0,'🦟'],
+['preserv','Préservatifs','💊 Toilette & santé',0,'🧴'],
+['masque_dormir','Masque pour dormir','💊 Toilette & santé',c=>c.avion?1:0,'😴'],
+['desinf','Désinfectant','💊 Toilette & santé',0,'🧴'],
+['creme','Crème hydratante','💊 Toilette & santé',1,'🧴'],
+['lessive','Lessive','💊 Toilette & santé',c=>c.machine?1:0,'🧺'],
+['sparadraps','Sparadraps','💊 Toilette & santé',1,'🩹'],
+['baume','Baume à lèvres','💊 Toilette & santé',1,'💋'],
+['medicaments','Médicaments personnels','💊 Toilette & santé',1,'💊'],
+['ampoules','Pansements anti-ampoules','💊 Toilette & santé',c=>c.rando?1:0,'🩹'],
+['pince','Pince à épiler','💊 Toilette & santé',0,'✂️'],
+['id','Carte d’identité / passeport','👛 Documents',1,'🪪'],
+['billets','Billets (sur téléphone)','👛 Documents',0,'📱'],
+['reservations','Réservations (sur téléphone)','👛 Documents',0,'📱'],
+['permis','Permis de conduire','👛 Documents',c=>c.voiture?1:0,'🚗'],
+['banque','Carte bancaire','👛 Documents',1,'💳'],
+['eau','Gourde / eau','🥪 Nourriture',c=>c.voiture?2:1,'💧'],
+['soft','Soft','🥪 Nourriture',c=>c.voiture?2:0,'🥤'],
+['snack','Snack','🥪 Nourriture',1,'🍫'],
+['chewing','Chewing-gum','🥪 Nourriture',1,'🍬'],
+['corona','Masques','📦 Autres',0,'😷'],
+['cash','Espèces','📦 Autres',1,'💶']
 ];
-function needsFor(p, override){
-  const c=ctx(p), cache={}, rules={};
-  CATS.forEach(cat=>cat.items.forEach(it=>rules[it[0]]=it));
-  c.get=id=>{
-    if(id in cache) return cache[id];
-    const o=override&&override[id];
-    if(o!==undefined&&o!==null) return cache[id]=o;
-    const it=rules[id], r=it?it[2]:0;
-    return cache[id]= r==null?0 : typeof r==="function"? r(c) : r;
-  };
-  const out={};
-  Object.keys(rules).forEach(id=>out[id]=c.get(id));
-  out.ts_tot = (override&&override.ts_tot!=null)?override.ts_tot:(out.ts+out.ts_sport+out.ts_marche+out.polo);
-  return out;
-}
-function statut(need,packed,v){
-  if(!need) return "";
-  if(v) return "OK";
-  return need*0.8<=packed ? "OK":"NOK";
-}
-//#RULES-END
-
-/* ===== Emojis ===== */
-const EM={Soleil:"☀️",Nuage:"☁️",Pluie:"🌧️",Neige:"❄️",Vent:"💨",Hiver:"⛄",Printemps:"🌸","Été":"🌴",Automne:"🍂"};
-const CE={"Vêtements":"👕","Accessoires":"🎒","Technologies":"💻","Pharmacie":"💊","Portefeuille":"👛","Nourriture et boissons":"🥪","Autres":"📦"};
-const IE={slips:"🩲",ch_hautes:"🧦",ch_basses:"🧦",ch_chaudes:"🧦",ts_tot:"👕",ts:"👕",ts_sport:"🎽",ts_marche:"👕",polo:"👕",chemises:"👔",hoodies:"🧥",pulls_chauds:"🧶",pulls_v:"🧶",pantalons:"👖",shorts:"🩳",shorts_sport:"🩳",shorts_plage:"🩳",maillot:"👙",casquettes:"🧢",chaussures:"👟",pyjamas:"🛌",kw:"🌂",echarpes:"🧣",bonnet:"🧶",veste_ski:"🎿",veste_gore:"🧥",buff:"🧣",
-parapluie:"☂️",tongs:"🩴",ess_bain:"🛁",ess_plage:"🏖️",lunettes:"👓",l_soleil:"🕶️",l_corr:"🕶️",cous_avion:"✈️",coussin:"🛏️",bic:"🖊️",papier:"📄",guide:"📖",lampe:"🔦",drap:"🛏️",sac_couch:"🏕️",livres:"📚",
-ordi:"💻",ch_ordi:"🔌",ch_tel:"🔌",batterie:"🔋",photo:"📷",rasoir:"🪒",ecout_jack:"🎧",adaptateur:"🔌",casque:"🎧",
-brosse:"🪥",dentifrice:"🦷",deo:"🧴",lentilles:"👁️",coupe_ongles:"✂️",parfum:"🌸",gel:"💇",coton:"🧻",savon:"🧼",desinf_main:"🧴",shampoing:"🧴",dafalgan:"💊",enterol:"💊",creme_sol:"🧴",apres_sol:"🧴",boules:"😴",mouchoirs:"🤧",anti_moust:"🦟",masque_dormir:"😴",desinf:"🧴",creme:"🧴",lessive:"🧺",sparadraps:"🩹",
-id:"🪪",billets:"🎫",reservations:"📑",eau:"💧",soft:"🥤",snack:"🍫",chewing:"🍬",corona:"😷",cash:"💶"};
-function styleInfo(v){return v<=1?["🧢","Décontracté"]:v<=3?["👕","Casual"]:v<=5?["👔","Smart casual"]:v<=7?["🧥","Élégant"]:["🤵","Très chic"];}
-
-/* ===== Stockage ===== */
-const KEY="valise.v1";
-const defParams=()=>({jours:8,saison:"Printemps",m1:"Soleil",m2:"Nuage",m3:"Pluie",piscine:"O",style:4,mer:"O",accompagne:"O",voiture:"O",avion:"O",prises:"O",machine:"N",joursMachine:7,sport:"O",pandemie:"N",camping:"O",rando:"O"});
-const newTrip=(name)=>({id:"t"+Date.now(),name,params:defParams(),packed:{},v:{},override:{},custom:[],closed:{}});
-let S=load();
-function load(){
-  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.trips&&s.trips.length){if(!s.filter)s.filter=s.onlyTodo?"todo":"list";return s;}}catch(e){}
-  const t=newTrip("Mon voyage");return{trips:[t],cur:t.id,filter:"list"};
-}
-function save(noTouch){
-  if(!noTouch){const t=S.trips.find(x=>x.id===S.cur);if(t)t.updatedAt=Date.now();}
-  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-}
-const T=()=>S.trips.find(t=>t.id===S.cur)||S.trips[0];
-
-/* ===== Calcul global ===== */
-function computeAll(t){
-  const base=needsFor(t.params,t.override);
-  const rows=[];
-  CATS.forEach(cat=>cat.items.forEach(it=>{
-    const id=it[0],need=base[id];
-    rows.push({id,cat:cat.k,name:it[1],type:it[3]||"",need,packed:t.packed[id]||0,v:!!t.v[id]});
-  }));
-  t.custom.forEach(ci=>{
-    const need=t.override[ci.id]!=null?t.override[ci.id]:ci.need;
-    rows.push({id:ci.id,cat:ci.cat,name:ci.name,type:"custom",need,packed:t.packed[ci.id]||0,v:!!t.v[ci.id]});
-  });
-  rows.forEach(r=>r.st=r.type==="total"?"":statut(r.need,r.packed,r.v));
-  return rows;
-}
-
-/* ===== UI ===== */
-const $=id=>document.getElementById(id);
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-
-function renderHeader(rows){
-  $("tripSel").innerHTML=S.trips.map(t=>`<option value="${t.id}" ${t.id===S.cur?"selected":""}>${esc(t.name)}</option>`).join("");
-  const ok=rows.filter(r=>r.st==="OK").length, ko=rows.filter(r=>r.st==="NOK").length;
-  const pct=ok+ko?Math.round(100*ok/(ok+ko)):0;
-  $("bar").style.width=pct+"%";
-  $("pct").textContent=`${pct>=100?"🎉":"🧳"} ${pct} % (${ok}/${ok+ko})`;
-}
-
-function seg(key,vals){
-  const p=T().params;
-  return `<div class="seg">${vals.map(v=>`<button type="button" data-p="${key}" data-v="${v}" class="${p[key]===v?"on":""}">${v==="O"?"Oui":v==="N"?"Non":v}</button>`).join("")}</div>`;
-}
-function sel(key,opts){
-  const p=T().params;
-  return `<select data-ps="${key}">${opts.map(o=>`<option value="${o}" ${p[key]===o?"selected":""}>${EM[o]||""} ${o}</option>`).join("")}</select>`;
-}
-function renderParams(){
-  const t=T(),p=t.params,c=ctx(p),si=styleInfo(p.style);
-  const yn=(k,e,l)=>`<div class="f"><label class="lbl"><span class="big">${e}</span>${l}</label>${seg(k,["O","N"])}</div>`;
-  const meteo=[p.m1,p.m2,p.m3].map(m=>EM[m]||"").join("");
-  $("vParams").innerHTML=`
-  <div class="card"><h3><span class="em">🗓️</span>Le voyage</h3>
-    <div class="f"><label class="lbl"><span class="big">✏️</span>Nom</label><input type="text" id="tname" value="${esc(t.name)}" style="font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--tx);width:55%"></div>
-    <div class="f"><label class="lbl"><span class="big">📅</span>Nombre de jours</label><input type="number" inputmode="numeric" min="1" max="60" id="jours" value="${p.jours}"></div>
-    <div class="f"><label class="lbl"><span class="big">${EM[p.saison]}</span>Saison</label>${sel("saison",["Hiver","Printemps","Été","Automne"])}</div>
-    <div class="f"><label class="lbl"><span class="big" style="min-width:60px">${meteo}</span>Météo</label><div class="meteo">${["m1","m2","m3"].map(k=>sel(k,["Soleil","Nuage","Pluie","Neige","Vent"])).join("")}</div></div>
-    <div class="f"><label class="lbl" id="stylelbl"><span class="big">${si[0]}</span>${si[1]} (${p.style}/10)</label><input type="range" min="0" max="10" step="1" id="style" value="${p.style}"></div>
-    <div class="eff">Jours effectifs utilisés pour les calculs : <b>${c.d}</b></div>
-  </div>
-  <div class="card"><h3><span class="em">🧭</span>Destination &amp; transport</h3>
-    ${yn("mer","🏖️","Mer")}${yn("piscine","🏊","Piscine")}${yn("camping","⛺","Camping")}${yn("rando","🥾","Rando")}${yn("sport","🏃","Sport")}
-    ${yn("voiture","🚗","Voyage en voiture")}${yn("avion","✈️","Voyage en avion")}${yn("accompagne","👫","Accompagné")}
-  </div>
-  <div class="card"><h3><span class="em">⚙️</span>Divers</h3>
-    ${yn("prises","🔌","Prises standards")}${yn("machine","🧺","Machine à laver")}
-    ${p.machine==="O"?`<div class="f"><label class="lbl"><span class="big">🔁</span>Jours entre deux lessives</label><input type="number" inputmode="numeric" min="1" max="30" id="jm" value="${p.joursMachine}"></div>`:""}
-    ${yn("pandemie","😷","Pandémie")}
-  </div>
-  <button class="btn p" id="goList" style="width:100%;padding:14px;font-size:16px">🧳 Voir la valise →</button>`;
-  $("vParams").querySelectorAll("button[data-p]").forEach(b=>b.onclick=()=>{p[b.dataset.p]=b.dataset.v;save();renderAll();});
-  $("vParams").querySelectorAll("select[data-ps]").forEach(s=>s.onchange=()=>{p[s.dataset.ps]=s.value;save();renderAll();});
-  $("jours").onchange=e=>{p.jours=Math.max(1,Math.min(60,parseInt(e.target.value)||1));save();renderAll();};
-  if($("jm"))$("jm").onchange=e=>{p.joursMachine=Math.max(1,Math.min(30,parseInt(e.target.value)||1));save();renderAll();};
-  $("style").oninput=e=>{const v=+e.target.value,i=styleInfo(v);$("stylelbl").innerHTML=`<span class="big">${i[0]}</span>${i[1]} (${v}/10)`;};
-  $("style").onchange=e=>{p.style=+e.target.value;save();renderAll();};
-  $("tname").onchange=e=>{t.name=e.target.value.trim()||"Voyage";save();renderAll();};
-  $("goList").onclick=()=>tab(2);
-}
-
-function renderList(rows){
-  const t=T(),f=S.filter;
-  const cats=[...new Set(rows.map(r=>r.cat))];
-  const hints={todo:"Seulement ce qu'il reste à mettre dans la valise (statut NOK).",list:"Tous les objets utiles pour ce voyage, selon tes paramètres.",all:"Tout le catalogue, y compris les objets dont le besoin est 0 (ex. veste de ski en été), au cas où tu en voudrais quand même."};
-  let html=`<div class="filt"><div class="seg">
-      <button type="button" data-f="todo" class="${f==="todo"?"on":""}">⏳ Reste à faire</button>
-      <button type="button" data-f="list" class="${f==="list"?"on":""}">🧳 Ma valise</button>
-      <button type="button" data-f="all" class="${f==="all"?"on":""}">📚 Tout</button></div></div>
-    <div class="hint">${hints[f]}</div>
-    <div class="tools"><button id="share">📤 Partager le reste</button><button id="reset">↺ Tout décocher</button></div>`;
-  cats.forEach(cat=>{
-    let shown=rows.filter(r=>r.cat===cat);
-    if(f==="todo")shown=shown.filter(r=>r.st==="NOK");
-    else if(f==="list")shown=shown.filter(r=>r.need>0||r.packed>0||r.type==="custom");
-    const tracked=rows.filter(r=>r.cat===cat&&r.st);
-    const done=tracked.filter(r=>r.st==="OK").length;
-    const open=t.closed[cat]?"":"open";
-    html+=`<details class="card cat" data-cat="${esc(cat)}" ${open}><summary><span><span class="em">${CE[cat]||"📦"}</span>${esc(cat)}</span><span class="c">${done}/${tracked.length}${tracked.length&&done===tracked.length?" ✅":""}</span></summary>`;
-    if(!shown.length)html+=`<div class="empty">${f==="todo"?"Tout est emballé ici 🎉":"Aucun objet requis"}</div>`;
-    shown.forEach(r=>{
-      const isTotal=r.type==="total";
-      html+=`<div class="row ${r.type==="sub"?"sub":""}" data-id="${esc(r.id)}">
-        <div class="n"><span class="em">${IE[r.id]||"▫️"}</span>${esc(r.name)}${r.st?`<span class="badge ${r.st==="OK"?"ok":"ko"}">${r.st}</span>`:""}
-          <small>${isTotal?"total des lignes ci-dessous":"besoin : "}${isTotal?"":`<button class="need" data-act="need">${r.need}</button>`}</small></div>
-        ${isTotal?`<div class="q" style="justify-self:end">${r.need}</div>`:`<div class="ctrl">
-          <button class="st" data-act="minus" aria-label="moins">−</button><span class="q">${r.packed}</span><button class="st" data-act="plus" aria-label="plus">+</button>
-          <button class="v ${r.v?"on":""}" data-act="v" aria-label="Validé">V</button></div>`}
-      </div>`;
-    });
-    html+=`<div class="f" style="justify-content:flex-end"><button class="btn" data-add="${esc(cat)}">＋ Ajouter un objet</button></div></details>`;
-  });
-  $("vList").innerHTML=html;
-  const L=$("vList");
-  L.querySelectorAll("button[data-f]").forEach(b=>b.onclick=()=>{S.filter=b.dataset.f;save();renderAll(true);});
-  L.querySelectorAll("details.cat").forEach(d=>d.addEventListener("toggle",()=>{t.closed[d.dataset.cat]=!d.open;save(true);}));
-  L.querySelectorAll(".row").forEach(row=>row.addEventListener("click",e=>{
-    const b=e.target.closest("button[data-act]");if(!b)return;
-    const id=row.dataset.id,act=b.dataset.act;
-    if(act==="plus")t.packed[id]=(t.packed[id]||0)+1;
-    if(act==="minus")t.packed[id]=Math.max(0,(t.packed[id]||0)-1);
-    if(act==="v")t.v[id]=!t.v[id];
-    if(act==="need"){
-      const r=rows.find(x=>x.id===id);
-      const x=prompt(`Besoin pour « ${r.name} » (laisser vide pour revenir au calcul automatique)`,r.need);
-      if(x===null)return;
-      if(x.trim()==="")delete t.override[id];
-      else{const n=parseInt(x);if(!isNaN(n)&&n>=0)t.override[id]=n;}
-    }
-    save();renderAll(true);
-  }));
-  L.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{
-    const name=prompt("Nom de l'objet ?");if(!name)return;
-    const n=parseInt(prompt("Quantité nécessaire ?","1"));
-    t.custom.push({id:"c"+Date.now(),name:name.trim(),cat:b.dataset.add,need:isNaN(n)?1:n});
-    save();renderAll(true);
-  });
-  $("reset").onclick=()=>{if(confirm("Remettre toutes les quantités et cases V à zéro ?")){t.packed={};t.v={};save();renderAll(true);}};
-  $("share").onclick=()=>{
-    const todo=rows.filter(r=>r.st==="NOK").map(r=>`- ${r.name} (${Math.max(0,r.need-r.packed)})`);
-    const txt=`${t.name} — reste à emballer :\n`+(todo.join("\n")||"Tout est prêt !");
-    if(navigator.share)navigator.share({text:txt}).catch(()=>{});
-    else if(navigator.clipboard){navigator.clipboard.writeText(txt);alert("Liste copiée.");}
-    else prompt("Copie la liste :",txt);
-  };
-}
-
-function renderAll(keepScroll){
-  const y=window.scrollY;
-  const rows=computeAll(T());
-  renderHeader(rows);
-  if(!keepScroll||!$("vParams").children.length)renderParams();
-  renderList(rows);
-  if(keepScroll)window.scrollTo(0,y);
-}
-function tab(n){
-  $("t1").classList.toggle("on",n===1);$("t2").classList.toggle("on",n===2);
-  $("vParams").classList.toggle("hide",n!==1);$("vList").classList.toggle("hide",n!==2);
-  window.scrollTo(0,0);
-}
-$("t1").onclick=()=>{renderParams();tab(1)};$("t2").onclick=()=>tab(2);
-
-/* ===== Voyages ===== */
-$("tripSel").onchange=e=>{S.cur=e.target.value;save();renderAll();};
-$("tripNew").onclick=()=>{
-  const n=prompt("Nom du nouveau voyage ?","Nouveau voyage");if(!n)return;
-  const t=newTrip(n.trim());S.trips.push(t);S.cur=t.id;save();renderAll();tab(1);
-};
-/* ===== Menu ⋯ : voyages + import/export via Fichiers (iCloud Drive) ===== */
-function openSheet(title,items){
-  const box=$("sheetBox");
-  box.innerHTML=`<h4>${esc(title)}</h4>`+items.map((it,i)=>`<button type="button" data-i="${i}" class="${it.cls||""}">${it.label}${it.sub?`<small>${it.sub}</small>`:""}</button>`).join("")+`<button type="button" class="cancel" data-i="x">Fermer</button>`;
-  $("sheet").classList.remove("hide");
-  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    $("sheet").classList.add("hide");
-    if(b.dataset.i!=="x")items[+b.dataset.i].fn();
-  });
-}
-$("sheet").onclick=e=>{if(e.target.id==="sheet")$("sheet").classList.add("hide");};
-
-async function exportFile(){
-  const data=JSON.stringify(S,null,1);
-  const name=`valise-${new Date().toISOString().slice(0,10)}.json`;
-  const file=new File([data],name,{type:"application/json"});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file],title:name});return;}
-    catch(e){if(e&&e.name==="AbortError")return;}
-  }
-  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;
-  document.body.appendChild(a);a.click();a.remove();
-}
-function mergeImport(o){
-  if(!o||!Array.isArray(o.trips)||!o.trips.length)throw new Error("format");
-  let added=0,updated=0,kept=0;
-  o.trips.forEach(it=>{
-    if(!it||!it.id||!it.params)return;
-    const cur=S.trips.find(x=>x.id===it.id);
-    if(!cur){S.trips.push(it);added++;}
-    else if((it.updatedAt||0)>(cur.updatedAt||0)){S.trips[S.trips.indexOf(cur)]=it;updated++;}
-    else kept++;
-  });
-  save(true);renderAll();
-  return {added,updated,kept};
-}
-$("fileIn").onchange=async e=>{
-  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
-  try{
-    const r=mergeImport(JSON.parse(await f.text()));
-    alert(`Import terminé : ${r.added} voyage(s) ajouté(s), ${r.updated} mis à jour, ${r.kept} déjà à jour.`);
-  }catch(err){alert("Fichier invalide ou illisible.");}
-};
-$("tripMenu").onclick=()=>{
-  const t=T();
-  openSheet("Voyages & données",[
-    {label:"📤 Exporter vers Fichiers / iCloud",sub:"Choisis « Enregistrer dans Fichiers » puis iCloud Drive",fn:exportFile},
-    {label:"📥 Importer depuis Fichiers / iCloud",sub:"Fusionne : garde la version la plus récente de chaque voyage",fn:()=>$("fileIn").click()},
-    {label:"📋 Copier les données (texte)",fn:()=>{const j=JSON.stringify(S);if(navigator.clipboard){navigator.clipboard.writeText(j).then(()=>alert("Données copiées."));}else prompt("Copie :",j);}},
-    {label:"⧉ Dupliquer ce voyage",fn:()=>{const d=JSON.parse(JSON.stringify(t));d.id="t"+Date.now();d.name=t.name+" (copie)";d.packed={};d.v={};S.trips.push(d);S.cur=d.id;save();renderAll();}},
-    {label:"🗑️ Supprimer ce voyage",cls:"danger",fn:()=>{
-      if(S.trips.length<=1){alert("Il faut garder au moins un voyage.");return;}
-      if(confirm(`Supprimer « ${t.name} » ?`)){S.trips=S.trips.filter(x=>x!==t);S.cur=S.trips[0].id;save(true);renderAll();}
-    }}
-  ]);
-};
-
-renderAll();
-if("serviceWorker" in navigator && location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js").catch(()=>{});
-}
-</script>
-</body>
-</html>
+const catalog=Object.fromEntries(items.map(i=>[i[0],i]));
+function normalize(t){t.params={...defaults(),...(t.params||{})};t.packed=t.packed||{};t.v=t.v||{};t.override=t.override||{};t.custom=Array.isArray(t.custom)?t.custom:[];t.closed=t.closed||{};t.updatedAt=t.updatedAt||0;return t}
+function load(){try{let v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.trips)&&v.trips.length){v.trips.forEach(normalize);v.cur=v.trips.some(t=>t.id===v.cur)?v.cur:v.trips[0].id;return {...v,schemaVersion:SCHEMA}}}catch(e){}let t=makeTrip();return {schemaVersion:SCHEMA,trips:[t],cur:t.id,filter:'bag'}}
+let state=load(),tab='trip',query='';const current=()=>state.trips.find(t=>t.id===state.cur)||state.trips[0];
+function save(touch=true){if(touch)current().updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert('Stockage indisponible : exporte une sauvegarde.')}}
+function context(p){let d=clamp(p.jours,1,90),machine=p.machine==='O',period=clamp(p.joursMachine,1,30);let base=machine?Math.min(d,period):d;let w=[p.m1,p.m2,p.m3];return{d:base,real:d,sport:p.sport==='O',rando:p.rando==='O',mer:p.mer==='O',piscine:p.piscine==='O',camping:p.camping==='O',avion:p.avion==='O',voiture:p.voiture==='O',machine,prises:p.prises==='O',style:clamp(p.style,0,10),cold:['Hiver','Automne'].includes(p.saison),warm:['Printemps','Été'].includes(p.saison),snow:w.includes('Neige'),rain:w.includes('Pluie'),sun:w.includes('Soleil')}}
+function rows(t){let c=context(t.params);let result=items.map(([id,name,cat,formula,icon,kind])=>{let total=typeof formula==='function'?formula(c):formula;let travelChoice=(c.cold?['slips','ch_hautes','ts','pantalons','chaussures']:['slips','ch_basses','ts','shorts','chaussures']);let worn=t.params.trajet==='O'&&kind==='wear'&&total>0&&travelChoice.includes(id)?1:0;let need=Math.max(0,total-worn);if(Object.prototype.hasOwnProperty.call(t.override,id))need=clamp(t.override[id],0,999);return{id,name,cat,icon,need,packed:clamp(t.packed[id]||0,0,999),validated:!!t.v[id],worn}});for(let a of t.custom){if(!a||!a.id)continue;result.push({id:a.id,name:a.name||'Objet',cat:a.cat||'📦 Autres',icon:'✨',need:clamp(t.override[a.id]??a.need??1,0,999),packed:clamp(t.packed[a.id]||0,0,999),validated:!!t.v[a.id],worn:0})}return result.map(r=>({...r,status:r.validated?'valid':r.need===0?'none':r.packed>=r.need?'complete':r.packed>0?'partial':'todo'}))}
+function drawHeader(){let t=current();$('#trip').innerHTML=state.trips.map(x=>`<option value="${esc(x.id)}" ${x.id===t.id?'selected':''}>${esc(x.name)}</option>`).join('');let r=rows(t).filter(x=>x.need>0);let done=r.filter(x=>['complete','valid'].includes(x.status)).length,pct=r.length?Math.round(done/r.length*100):100;$('#progress').style.width=pct+'%';$('#count').textContent=`${done} / ${r.length} articles prêts`;$('#percent').textContent=pct+' %'}
+function field(label,control){return `<div class="field"><label>${label}</label>${control}</div>`}
+function yes(key,label){let v=current().params[key];return field(label,`<div class="toggle"><button data-yes="${key}" data-value="O" class="${v==='O'?'chosen':''}">Oui</button><button data-yes="${key}" data-value="N" class="${v==='N'?'chosen':''}">Non</button></div>`)}
+function select(key,values){return `<select data-select="${key}">${values.map(([v,l])=>`<option value="${v}" ${current().params[key]===v?'selected':''}>${l}</option>`).join('')}</select>`}
+const seasons=[['Hiver','❄️ Hiver'],['Printemps','🌸 Printemps'],['Été','☀️ Été'],['Automne','🍂 Automne']],weathers=[['Soleil','☀️ Soleil'],['Nuage','☁️ Nuages'],['Pluie','🌧️ Pluie'],['Neige','❄️ Neige'],['Vent','💨 Vent']];
+function drawTrip(){let p=current().params;$('#tripView').innerHTML=`<div class="card"><h2>🌍 Ton prochain départ</h2>${field('Nom du voyage',`<input id="tripName" type="text" maxlength="70" value="${esc(current().name)}">`)}${field('📅 Durée (jours)',`<input id="days" type="number" inputmode="numeric" min="1" max="90" value="${p.jours}">`)}${field('🌿 Saison',select('saison',seasons))}<div class="field" style="display:block"><label>🌤️ Météo envisagée</label><div class="weather" style="margin-top:9px">${['m1','m2','m3'].map((k,i)=>`<div><label>Scénario ${i+1}</label>${select(k,weathers)}</div>`).join('')}</div></div><div class="field" style="display:block"><label>👗 Style vestimentaire</label><div class="styleline"><input id="style" type="range" min="0" max="10" value="${p.style}"><strong id="styleName">${styles[p.style]}</strong></div></div>${yes('trajet','👟 Déduire les vêtements portés pendant le trajet')}</div><div class="card"><h2>🎯 Activités et transport</h2>${yes('sport','🏃 Sport')}${yes('rando','🥾 Randonnée')}${yes('mer','🏖️ Mer')}${yes('piscine','🏊 Piscine')}${yes('camping','⛺ Camping')}${yes('avion','✈️ Avion')}${yes('voiture','🚗 Voiture')}</div><div class="card"><h2>⚙️ Pratique</h2>${yes('machine','🧺 Machine à laver')}${p.machine==='O'?field('Jours entre lessives',`<input id="laundryDays" type="number" inputmode="numeric" min="1" max="30" value="${p.joursMachine}">`):''}${yes('prises','🔌 Prises standards')}</div><div class="notice">💡 Les quantités sont des suggestions. Le sport ajoute des sous-vêtements de sécurité. Les vêtements portés pendant le trajet sont déduits de la valise.</div><button class="primary" id="goBag" style="width:100%">Voir ma valise →</button>`;
+$$('[data-yes]').forEach(b=>b.onclick=()=>{p[b.dataset.yes]=b.dataset.value;save();render()});$$('[data-select]').forEach(el=>el.onchange=()=>{p[el.dataset.select]=el.value;save();render()});$('#days').onchange=e=>{p.jours=clamp(e.target.value,1,90);save();render()};if($('#laundryDays'))$('#laundryDays').onchange=e=>{p.joursMachine=clamp(e.target.value,1,30);save();render()};$('#style').oninput=e=>{$('#styleName').textContent=styles[+e.target.value]};$('#style').onchange=e=>{p.style=clamp(e.target.value,0,10);save();render()};$('#tripName').onchange=e=>{current().name=e.target.value.trim()||'Voyage';save();render()};$('#goBag').onclick=()=>switchTab('bag')}
+function drawBag(){let t=current(),all=rows(t),filter=state.filter||'bag';let filtered=all.filter(r=>filter==='all'||filter==='todo'?(filter==='all'||r.status==='todo'||r.status==='partial'):r.need>0||r.packed>0||r.validated);if(query.trim())filtered=filtered.filter(r=>r.name.toLowerCase().includes(query.toLowerCase()));let cats=[...new Set(all.map(r=>r.cat))];$('#bagView').innerHTML=`<div class="filters">${[['todo','⏳ À préparer'],['bag','🧳 Ma valise'],['all','📚 Tout']].map(([k,v])=>`<button data-filter="${k}" class="${filter===k?'active':''}">${v}</button>`).join('')}</div><p class="hint">${filter==='todo'?'Objets encore à préparer, même si une partie est déjà emballée.':filter==='bag'?'Objets nécessaires pour ce voyage.':'Catalogue complet, même les objets non nécessaires.'}</p><input class="search" id="search" type="search" placeholder="🔎 Rechercher un objet…" value="${esc(query)}"><div class="rowtools"><button class="secondary" id="share">📤 Partager le reste</button><button class="secondary" id="reset">↺ Réinitialiser le suivi</button></div><div id="categories">${cats.map(cat=>{let list=filtered.filter(r=>r.cat===cat);if(!list.length)return '';let relevant=all.filter(r=>r.cat===cat&&r.need>0);let done=relevant.filter(r=>['complete','valid'].includes(r.status)).length;return `<details class="card category" data-cat="${esc(cat)}" ${query||!t.closed[cat]?'open':''}><summary><span>${esc(cat)}</span><small>${done}/${relevant.length} prêts</small></summary>${list.map(r=>`<div class="item" data-id="${esc(r.id)}"><div class="itemname">${r.icon} ${esc(r.name)}<small>À emballer : <button class="secondary" data-act="need" style="min-height:30px;padding:3px 9px;font-size:13px">${r.need}</button>${r.worn?' · 1 porté':''}</small><span class="badge ${r.status==='complete'||r.status==='valid'?'complete':r.status==='partial'?'partial':r.status==='todo'?'todo':''}">${{todo:'À préparer',partial:'En cours',complete:'Complet',valid:'✓ Validé',none:'Non requis'}[r.status]}</span></div><div class="controls"><button data-act="minus" aria-label="Retirer un">−</button><input data-qty="${esc(r.id)}" type="number" inputmode="numeric" min="0" max="999" aria-label="Quantité emballée pour ${esc(r.name)}" value="${r.packed}"><button data-act="plus" aria-label="Ajouter un">+</button><button data-act="done" class="done ${r.validated?'active':''}" title="Tout emballé / valider" aria-label="Tout emballé">✓</button></div></div>`).join('')}<button class="add" data-add="${esc(cat)}">＋ Ajouter un objet</button></details>`}).join('')}</div>`;
+$$('[data-filter]').forEach(b=>b.onclick=()=>{state.filter=b.dataset.filter;save(false);drawBag()});$('#search').oninput=e=>{query=e.target.value;drawBag();let x=$('#search');x.focus();x.setSelectionRange(query.length,query.length)};$$('details[data-cat]').forEach(d=>d.addEventListener('toggle',()=>{t.closed[d.dataset.cat]=!d.open;save(false)}));$$('.item button[data-act]').forEach(b=>b.onclick=()=>{let id=b.closest('.item').dataset.id,act=b.dataset.act,r=all.find(x=>x.id===id);if(act==='need'){let val=prompt(`Quantité à prévoir : ${r.name}\nVide = revenir à la formule`,String(r.need));if(val===null)return;if(val.trim()==='')delete t.override[id];else if(/^\d+$/.test(val.trim()))t.override[id]=clamp(val,0,999);else return alert('Entre un nombre entier positif.')}else if(act==='done'){if(t.v[id]){delete t.v[id]}else{t.packed[id]=r.need;t.v[id]=true}}else{t.packed[id]=clamp((t.packed[id]||0)+(act==='plus'?1:-1),0,999);delete t.v[id]}save();drawHeader();drawBag()});$$('[data-qty]').forEach(inp=>inp.onchange=e=>{let id=e.target.dataset.qty;t.packed[id]=clamp(e.target.value,0,999);delete t.v[id];save();drawHeader();drawBag()});$$('[data-add]').forEach(b=>b.onclick=()=>{let name=prompt('Nom du nouvel objet');if(!name||!name.trim())return;let qty=prompt('Quantité à prévoir','1');if(qty===null)return;t.custom.push({id:'custom_'+Date.now()+Math.random().toString(36).slice(2,5),name:name.trim(),cat:b.dataset.add,need:clamp(qty,0,999)});save();render()});$('#reset').onclick=()=>{if(confirm('Remettre toutes les quantités et validations à zéro pour ce voyage ?')){t.packed={};t.v={};save();render()}};$('#share').onclick=async()=>{let text=`${t.name} : reste à emballer\n`+all.filter(r=>r.need>0&&!['complete','valid'].includes(r.status)).map(r=>`• ${r.name} : ${Math.max(0,r.need-r.packed)}`).join('\n');if(navigator.share)try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}if(navigator.clipboard)try{await navigator.clipboard.writeText(text);alert('Liste copiée');return}catch(e){}prompt('Copie cette liste',text)}}
+function drawModels(){$('#modelsView').innerHTML=`<div class="card"><h2>✨ Préparer un voyage en un clic</h2><p class="hint">Un modèle crée un nouveau voyage avec des paramètres adaptés. Tu peux ensuite tout modifier.</p><div class="template-grid">${templates.map((t,i)=>`<button data-template="${i}">${t[0]}<br>${t[1]}</button>`).join('')}</div></div><div class="card"><h2>💾 Tes voyages</h2><p class="hint">${state.trips.length} voyage(s) enregistré(s) sur cet appareil. Le bouton ⋯ permet d'exporter ou importer via iCloud Drive.</p></div>`;$$('[data-template]').forEach(b=>b.onclick=()=>{let m=templates[+b.dataset.template],t=makeTrip(m[1]);t.params={...t.params,...m[2]};state.trips.push(t);state.cur=t.id;save();render();switchTab('trip')})}
+function render(){drawHeader();drawTrip();drawBag();drawModels();switchTab(tab,false)}
+function switchTab(x,redraw=true){tab=x;$$('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===x));$('#tripView').classList.toggle('hidden',x!=='trip');$('#bagView').classList.toggle('hidden',x!=='bag');$('#modelsView').classList.toggle('hidden',x!=='models');if(redraw){if(x==='trip')drawTrip();if(x==='bag')drawBag();if(x==='models')drawModels();window.scrollTo(0,0)}}
+$$('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('#trip').onchange=e=>{state.cur=e.target.value;save(false);render()};$('#new').onclick=()=>{let name=prompt('Nom du voyage','Nouveau voyage');if(!name)return;let t=makeTrip(name.trim());state.trips.push(t);state.cur=t.id;save();render()};const closeMenu=()=>$('#menu').classList.add('hidden');$('#menuBtn').onclick=()=>$('#menu').classList.remove('hidden');$('#close').onclick=closeMenu;$('#menu').onclick=e=>{if(e.target.id==='menu')closeMenu()};
+$('#duplicate').onclick=()=>{let t=structuredClone(current());t.id=makeTrip().id;t.name+=' (copie)';t.packed={};t.v={};t.updatedAt=Date.now();state.trips.push(t);state.cur=t.id;save();closeMenu();render()};$('#delete').onclick=()=>{if(state.trips.length<2)return alert('Garde au moins un voyage.');if(confirm('Supprimer ce voyage ?')){state.trips=state.trips.filter(t=>t.id!==state.cur);state.cur=state.trips[0].id;save(false);closeMenu();render()}};
+$('#export').onclick=async()=>{save(false);let data=JSON.stringify({...state,schemaVersion:SCHEMA},null,2),name='valise-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';let f=new File([data],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Sauvegarde Ma Valise'});closeMenu();return}catch(e){if(e.name==='AbortError')return}}let a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);closeMenu()};$('#import').onclick=()=>$('#importFile').click();$('#importFile').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{let data=JSON.parse(await f.text());if(!data||!Array.isArray(data.trips)||!data.trips.length)throw Error('format');let added=0,updated=0,kept=0;for(let incoming of data.trips){if(!incoming||typeof incoming.id!=='string'||!incoming.params||typeof incoming.params!=='object')continue;normalize(incoming);let i=state.trips.findIndex(t=>t.id===incoming.id);if(i<0){state.trips.push(incoming);added++}else if(incoming.updatedAt>state.trips[i].updatedAt){state.trips[i]=incoming;updated++}else kept++}state.schemaVersion=SCHEMA;save(false);closeMenu();render();alert(`Import terminé : ${added} ajouté(s), ${updated} mis à jour, ${kept} conservé(s).`)}catch(err){alert('Fichier JSON invalide. Aucun changement enregistré.')}};
+render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
