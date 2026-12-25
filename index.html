@@ -77,6 +77,14 @@ main{padding:12px;max-width:760px;margin:0 auto}
 .filt{margin:2px 0 6px}
 .filt .seg button{flex:1;padding:10px 6px;font-size:14px}
 .hint{font-size:12.5px;color:var(--mut);padding:2px 2px 10px}
+
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet .box{background:var(--card);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+.sheet .box h4{margin:2px 4px 6px;font-size:15px;color:var(--mut);font-weight:600}
+.sheet .box button{border:1px solid var(--line);background:var(--bg);color:var(--tx);border-radius:12px;padding:14px;font-size:16px;text-align:left}
+.sheet .box button.danger{color:var(--ko)}
+.sheet .box button.cancel{text-align:center;font-weight:600;margin-top:4px}
+.sheet .box small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -97,6 +105,9 @@ main{padding:12px;max-width:760px;margin:0 auto}
   <section id="vParams"></section>
   <section id="vList" class="hide"></section>
 </main>
+
+<div id="sheet" class="sheet hide"><div class="box" id="sheetBox"></div></div>
+<input type="file" id="fileIn" accept=".json,application/json" class="hide">
 
 <script>
 /* ===== Règles de calcul (reprises de valise.xlsx) ===== */
@@ -257,7 +268,10 @@ function load(){
   try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.trips&&s.trips.length){if(!s.filter)s.filter=s.onlyTodo?"todo":"list";return s;}}catch(e){}
   const t=newTrip("Mon voyage");return{trips:[t],cur:t.id,filter:"list"};
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(noTouch){
+  if(!noTouch){const t=S.trips.find(x=>x.id===S.cur);if(t)t.updatedAt=Date.now();}
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
 const T=()=>S.trips.find(t=>t.id===S.cur)||S.trips[0];
 
 /* ===== Calcul global ===== */
@@ -363,7 +377,7 @@ function renderList(rows){
   $("vList").innerHTML=html;
   const L=$("vList");
   L.querySelectorAll("button[data-f]").forEach(b=>b.onclick=()=>{S.filter=b.dataset.f;save();renderAll(true);});
-  L.querySelectorAll("details.cat").forEach(d=>d.addEventListener("toggle",()=>{t.closed[d.dataset.cat]=!d.open;save();}));
+  L.querySelectorAll("details.cat").forEach(d=>d.addEventListener("toggle",()=>{t.closed[d.dataset.cat]=!d.open;save(true);}));
   L.querySelectorAll(".row").forEach(row=>row.addEventListener("click",e=>{
     const b=e.target.closest("button[data-act]");if(!b)return;
     const id=row.dataset.id,act=b.dataset.act;
@@ -416,14 +430,61 @@ $("tripNew").onclick=()=>{
   const n=prompt("Nom du nouveau voyage ?","Nouveau voyage");if(!n)return;
   const t=newTrip(n.trim());S.trips.push(t);S.cur=t.id;save();renderAll();tab(1);
 };
+/* ===== Menu ⋯ : voyages + import/export via Fichiers (iCloud Drive) ===== */
+function openSheet(title,items){
+  const box=$("sheetBox");
+  box.innerHTML=`<h4>${esc(title)}</h4>`+items.map((it,i)=>`<button type="button" data-i="${i}" class="${it.cls||""}">${it.label}${it.sub?`<small>${it.sub}</small>`:""}</button>`).join("")+`<button type="button" class="cancel" data-i="x">Fermer</button>`;
+  $("sheet").classList.remove("hide");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    $("sheet").classList.add("hide");
+    if(b.dataset.i!=="x")items[+b.dataset.i].fn();
+  });
+}
+$("sheet").onclick=e=>{if(e.target.id==="sheet")$("sheet").classList.add("hide");};
+
+async function exportFile(){
+  const data=JSON.stringify(S,null,1);
+  const name=`valise-${new Date().toISOString().slice(0,10)}.json`;
+  const file=new File([data],name,{type:"application/json"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:name});return;}
+    catch(e){if(e&&e.name==="AbortError")return;}
+  }
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+}
+function mergeImport(o){
+  if(!o||!Array.isArray(o.trips)||!o.trips.length)throw new Error("format");
+  let added=0,updated=0,kept=0;
+  o.trips.forEach(it=>{
+    if(!it||!it.id||!it.params)return;
+    const cur=S.trips.find(x=>x.id===it.id);
+    if(!cur){S.trips.push(it);added++;}
+    else if((it.updatedAt||0)>(cur.updatedAt||0)){S.trips[S.trips.indexOf(cur)]=it;updated++;}
+    else kept++;
+  });
+  save(true);renderAll();
+  return {added,updated,kept};
+}
+$("fileIn").onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+  try{
+    const r=mergeImport(JSON.parse(await f.text()));
+    alert(`Import terminé : ${r.added} voyage(s) ajouté(s), ${r.updated} mis à jour, ${r.kept} déjà à jour.`);
+  }catch(err){alert("Fichier invalide ou illisible.");}
+};
 $("tripMenu").onclick=()=>{
-  const c=prompt("Tape :\n1 = dupliquer ce voyage\n2 = supprimer ce voyage\n3 = exporter (copie JSON)\n4 = importer (coller JSON)","");
   const t=T();
-  if(c==="1"){const d=JSON.parse(JSON.stringify(t));d.id="t"+Date.now();d.name=t.name+" (copie)";d.packed={};d.v={};S.trips.push(d);S.cur=d.id;}
-  else if(c==="2"){if(S.trips.length>1&&confirm(`Supprimer « ${t.name} » ?`)){S.trips=S.trips.filter(x=>x!==t);S.cur=S.trips[0].id;}else if(S.trips.length<=1)alert("Il faut garder au moins un voyage.");}
-  else if(c==="3"){const j=JSON.stringify(S);if(navigator.share)navigator.share({text:j}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(j);alert("Données copiées.");}else prompt("Copie :",j);}
-  else if(c==="4"){const j=prompt("Colle le JSON exporté :");if(j){try{const o=JSON.parse(j);if(o.trips&&o.trips.length){if(!o.filter)o.filter="list";S=o;}else alert("Format inconnu.");}catch(e){alert("JSON invalide.");}}}
-  save();renderAll();
+  openSheet("Voyages & données",[
+    {label:"📤 Exporter vers Fichiers / iCloud",sub:"Choisis « Enregistrer dans Fichiers » puis iCloud Drive",fn:exportFile},
+    {label:"📥 Importer depuis Fichiers / iCloud",sub:"Fusionne : garde la version la plus récente de chaque voyage",fn:()=>$("fileIn").click()},
+    {label:"📋 Copier les données (texte)",fn:()=>{const j=JSON.stringify(S);if(navigator.clipboard){navigator.clipboard.writeText(j).then(()=>alert("Données copiées."));}else prompt("Copie :",j);}},
+    {label:"⧉ Dupliquer ce voyage",fn:()=>{const d=JSON.parse(JSON.stringify(t));d.id="t"+Date.now();d.name=t.name+" (copie)";d.packed={};d.v={};S.trips.push(d);S.cur=d.id;save();renderAll();}},
+    {label:"🗑️ Supprimer ce voyage",cls:"danger",fn:()=>{
+      if(S.trips.length<=1){alert("Il faut garder au moins un voyage.");return;}
+      if(confirm(`Supprimer « ${t.name} » ?`)){S.trips=S.trips.filter(x=>x!==t);S.cur=S.trips[0].id;save(true);renderAll();}
+    }}
+  ]);
 };
 
 renderAll();
