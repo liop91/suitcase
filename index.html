@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Valise">
+<meta name="theme-color" content="#44546A">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC60lEQVR4nO3dwW3UQBiA0QRRRhqgD+iAKhDijCgA5YwQzVAIDaQQDlwQyqd4k52xGb933mit8be/413Lvn37/sMNPObV3hvAcYmDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA7S6703YIhv91/mv+mnz1/nv+lQt4vdvGWXLP62UiJLHVZ2L+Mg23At68RxnL1ynC15oUXiONr+ONr2PM8icTDCCnEc82N6zK26yApxMMia33P8Me2scoEh8SiTgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQO0p5Xn6/6S/fV7XVF+w5xaOLZJlcy+7CijJeYvHrzJocsrmjOCJk0OZRxXXPWc0Ycyhhhwqo6lSUNj8PYGGf02o6NQxmjDV1hhxWSOEgD43BMmWPcOpscJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEFa+akJT3rzcLflZb/uHkZvyTGdd3JsLOOiVy7mpHFcur/P2cdJ42ALcZDEQVrtceUb/fz449I/eff9dAtlcpDEQRIHSRwkcZDEQRp4Knvkm7c84+vwI//8NuietSYHSRwkcZDEQRIH6aRxXHrqceRTlXFOGsfNJfv7nGXcnPwC49Pu9Y3OOzl4kjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIA+MYdF8A/jFunU0OkjhIY+NwZBlt6AoPnxz6GGf02jqskGbEYXiMMGFVJ00OfVzXnPWc/dSEI99/8r8w82M2+38OI+QlJq/ens9bMUU22usTddKH8bCFU1mSOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEi/AUbLbfLcqq1xAAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC60lEQVR4nO3dwW3UQBiA0QRRRhqgD+iAKhDijCgA5YwQzVAIDaQQDlwQyqd4k52xGb933mit8be/413Lvn37/sMNPObV3hvAcYmDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA7S6703YIhv91/mv+mnz1/nv+lQt4vdvGWXLP62UiJLHVZ2L+Mg23At68RxnL1ynC15oUXiONr+ONr2PM8icTDCCnEc82N6zK26yApxMMia33P8Me2scoEh8SiTgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQO0p5Xn6/6S/fV7XVF+w5xaOLZJlcy+7CijJeYvHrzJocsrmjOCJk0OZRxXXPWc0Ycyhhhwqo6lSUNj8PYGGf02o6NQxmjDV1hhxWSOEgD43BMmWPcOpscJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEFa+akJT3rzcLflZb/uHkZvyTGdd3JsLOOiVy7mpHFcur/P2cdJ42ALcZDEQVrtceUb/fz449I/eff9dAtlcpDEQRIHSRwkcZDEQRp4Knvkm7c84+vwI//8NuietSYHSRwkcZDEQRIH6aRxXHrqceRTlXFOGsfNJfv7nGXcnPwC49Pu9Y3OOzl4kjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhIA+MYdF8A/jFunU0OkjhIY+NwZBlt6AoPnxz6GGf02jqskGbEYXiMMGFVJ00OfVzXnPWc/dSEI99/8r8w82M2+38OI+QlJq/ens9bMUU22usTddKH8bCFU1mSOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEjiIImDJA6SOEi/AUbLbfLcqq1xAAAAAElFTkSuQmCC">
+<title>Valise</title>
+<style>
+:root{
+  --bg:#f2f4f7;--card:#fff;--tx:#1c2430;--mut:#6b7686;--line:#dfe4ea;
+  --pri:#44546A;--pri2:#D6DCE4;--ok:#1e8e4e;--okbg:#e2f5ea;--ko:#c0392b;--kobg:#fdeaea;--acc:#2f6fed;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10141a;--card:#1a212b;--tx:#e8edf3;--mut:#93a0b2;--line:#2b3542;
+  --pri:#8fa3bf;--pri2:#26303d;--ok:#5fd38d;--okbg:#17352530;--ko:#ff8b7e;--kobg:#3d1f1f80;--acc:#6c9bff;}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:10;background:var(--pri);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+@media (prefers-color-scheme:dark){header{background:#26303d}}
+.top{display:flex;gap:8px;align-items:center}
+.top select{flex:1;min-width:0;font-size:17px;font-weight:600;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:8px 10px}
+.top select option{color:#000}
+.ib{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:10px;width:40px;height:38px;font-size:18px}
+.prog{margin-top:10px;display:flex;align-items:center;gap:10px;font-size:13px}
+.bar{flex:1;height:10px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#6fe3a0;transition:width .25s}
+nav{display:flex;gap:6px;margin-top:10px}
+nav button{flex:1;border:0;border-radius:10px;padding:9px;font-size:15px;font-weight:600;background:rgba(255,255,255,.12);color:#fff}
+nav button.on{background:#fff;color:var(--pri)}
+main{padding:12px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.card h3{margin:0;padding:12px 14px;font-size:15px;color:var(--pri);background:var(--pri2)}
+.f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.f:first-of-type{border-top:0}
+.f label{font-size:15px}
+.f select,.f input[type=number]{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--tx);min-width:96px}
+.f input[type=range]{flex:1;max-width:200px}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:var(--bg);color:var(--tx);padding:8px 16px;font-size:15px}
+.seg button.on{background:var(--acc);color:#fff;font-weight:700}
+.meteo{display:flex;gap:6px}
+.meteo select{min-width:0;padding:8px 4px}
+.cat>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:13px 14px;font-weight:700;color:var(--pri);background:var(--pri2)}
+.cat>summary::-webkit-details-marker{display:none}
+.cat>summary .c{font-weight:500;font-size:13px;color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.row .n{font-size:16px}
+.row .n small{display:block;color:var(--mut);font-size:12px}
+.ctrl{display:flex;align-items:center;gap:6px;justify-self:end}
+.st{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font-size:22px;line-height:1}
+.q{min-width:34px;text-align:center;font-weight:700;font-size:18px}
+.need{border:1px dashed var(--line);background:transparent;color:var(--mut);border-radius:8px;padding:6px 8px;font-size:13px;min-width:50px}
+.v{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font-weight:700;font-size:15px}
+.v.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.badge{font-size:11px;font-weight:800;padding:3px 7px;border-radius:7px;margin-left:6px;vertical-align:middle}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.ko{background:var(--kobg);color:var(--ko)}
+.row.sub .n{color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.tools button,.btn{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:10px;padding:10px 12px;font-size:14px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.eff{padding:10px 14px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+.hide{display:none!important}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:10px}
+.toggle input{width:20px;height:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <select id="tripSel" aria-label="Voyage"></select>
+    <button class="ib" id="tripNew" title="Nouveau voyage">＋</button>
+    <button class="ib" id="tripMenu" title="Plus">⋯</button>
+  </div>
+  <div class="prog"><div class="bar"><i id="bar"></i></div><span id="pct">0 %</span></div>
+  <nav>
+    <button id="t1" class="on">Voyage</button>
+    <button id="t2">Valise</button>
+  </nav>
+</header>
+
+<main>
+  <section id="vParams"></section>
+  <section id="vList" class="hide"></section>
+</main>
+
+<script>
+/* ===== Règles de calcul (reprises de valise.xlsx) ===== */
+//#RULES-START
+const up=Math.ceil, down=Math.floor;
+function eff(p){
+  // M22 non visible dans l'Excel : hypothèse = jours (limités par la machine à laver si oui) + 2 jours de marge (8 j -> 10 j)
+  const base = p.machine==="O" ? Math.min(p.jours, p.joursMachine) : p.jours;
+  return base + 2;
+}
+function ctx(p){
+  const d=eff(p), m=[p.m1,p.m2,p.m3];
+  return {p,d,has:w=>m.includes(w),
+    cold:(p.saison==="Hiver"||p.saison==="Automne"),
+    warm:(p.saison==="Été"||p.saison==="Printemps")};
+}
+/* Chaque item : [id, nom, règle]. règle = nombre fixe ou fonction(c)->nombre. null = manuel (0 par défaut) */
+const CATS=[
+{k:"Vêtements",items:[
+ ["slips","Slips",c=>up(c.d*1.3)],
+ ["ch_hautes","Chaussettes (hautes)",c=>c.cold?up(c.d*1.5):up(c.d/2)],
+ ["ch_basses","Chaussettes (basses)",c=>c.warm?up(c.d*1.2):up(c.d/3)],
+ ["ch_chaudes","Chaussettes (chaudes)",null],
+ ["ts_tot","T-shirts (total)",null,"total"],
+ ["ts","T-shirts",c=>down(c.d*1.3)-down((c.get("ts_marche")+c.get("polo"))/2),"sub"],
+ ["ts_sport","T-shirts sport",c=>c.p.sport==="O"?down(c.d/3):0,"sub"],
+ ["ts_marche","T-shirts marche",c=>c.p.rando==="O"?down(c.d/3):0,"sub"],
+ ["polo","Polo",c=>up(c.p.style*c.d/30),"sub"],
+ ["chemises","Chemises",c=>up(c.p.style*c.d/15)],
+ ["hoodies","Pulls (hoodies)",c=>c.has("Pluie")?up(c.d/3.5):1],
+ ["pulls_chauds","Pulls (chauds)",c=>c.cold?down(c.d/2.5):0],
+ ["pulls_v","Pulls (cols en V)",c=>c.cold?down(c.get("chemises")/3):0],
+ ["pantalons","Pantalons",c=>c.cold?up(c.d/2.5):2],
+ ["shorts","Shorts",c=>c.p.saison==="Été"?up(c.d/2.5):(c.has("Soleil")?2:0)],
+ ["shorts_sport","Shorts sport",c=>c.p.sport==="O"?up(c.d/3):0],
+ ["shorts_plage","Shorts de plage",c=>c.p.mer==="O"?2:(c.p.piscine==="O"?1:0)],
+ ["maillot","Maillot",c=>(c.p.mer==="O"||c.p.piscine==="O")?1:0],
+ ["casquettes","Casquettes/chapeaux",c=>(c.warm||c.has("Soleil"))?1:0],
+ ["chaussures","Chaussures",2],
+ ["pyjamas","Pyjamas",1],
+ ["kw","KW",c=>c.has("Pluie")?1:0],
+ ["echarpes","Écharpes",c=>(c.p.saison==="Hiver"||c.has("Neige"))?1:0],
+ ["bonnet","Bonnet",c=>(c.p.saison==="Hiver"||c.has("Neige"))?1:0],
+ ["veste_ski","Veste ski",null],
+ ["veste_gore","Veste Gore tex",null],
+ ["buff","Buff",null]
+]},
+{k:"Accessoires",items:[
+ ["parapluie","Parapluie",c=>c.has("Pluie")?1:0],
+ ["tongs","Tongs",1],
+ ["ess_bain","Essuie bain",1],
+ ["ess_plage","Essuie de plage",c=>c.p.mer==="O"?1:0],
+ ["ceinture","Ceinture",c=>c.get("chaussures")],
+ ["lunettes","Lunettes",1],
+ ["l_soleil","Lunettes de soleil",1],
+ ["l_corr","Lunettes de soleil (correction)",1],
+ ["cous_avion","Coussin avion",c=>c.p.avion==="O"?1:0],
+ ["coussin","Coussin",1],
+ ["bic","Bic",1],
+ ["papier","Papier",1],
+ ["guide","Guide voyage",1],
+ ["lampe","Lampe de poche",1],
+ ["drap","Drap de sac",c=>c.p.camping==="O"?1:0],
+ ["sac_couch","Sac de couchage",c=>c.p.camping==="O"?1:0],
+ ["livres","Livres/Kindle",null]
+]},
+{k:"Technologies",items:[
+ ["ordi","Ordinateur",1],
+ ["ch_ordi","Chargeur ordinateur",c=>c.get("ordi")],
+ ["ch_tel","Chargeur téléphone",1],
+ ["batterie","Batterie externe",1],
+ ["photo","Accessoires photo",null],
+ ["rasoir","Rasoir",c=>c.p.jours>6?1:0],
+ ["ecout_jack","Écouteurs et double jack",1],
+ ["adaptateur","Adaptateur pour prise de courant",c=>c.p.prises==="N"?1:0],
+ ["casque","Écouteurs/casque",1]
+]},
+{k:"Pharmacie",items:[
+ ["brosse","Brosse à dents",1],
+ ["dentifrice","Dentifrice",1],
+ ["deo","Déodorant",1],
+ ["lentilles","Lentilles de contact",c=>c.p.jours+2],
+ ["coupe_ongles","Coupe-ongles",c=>c.p.jours>6?1:0],
+ ["parfum","Parfum",1],
+ ["gel","Gel pour cheveux",1],
+ ["coton","Coton-tiges",c=>c.p.jours>7?1:0],
+ ["savon","Savon (gel douche)",1],
+ ["desinf_main","Désinfectant main",c=>c.p.pandemie==="O"?1:0],
+ ["shampoing","Shampoing",1],
+ ["dafalgan","Dafalgan",1],
+ ["enterol","Enterol",1],
+ ["creme_sol","Crème solaire",1],
+ ["apres_sol","Après-solaire",1],
+ ["boules","Boules quies",2],
+ ["mouchoirs","Mouchoirs en papier",3],
+ ["anti_moust","Anti-moustique",1],
+ ["preserv","Préservatifs",null],
+ ["masque_dormir","Masque pour dormir",1],
+ ["desinf","Désinfectant",1],
+ ["creme","Crème",null],
+ ["lessive","Poudre à lessiver",1],
+ ["sparadraps","Sparadraps",null]
+]},
+{k:"Portefeuille",items:[
+ ["id","ID",1],
+ ["billets","Billets d'avion",c=>c.p.avion==="O"?1:0],
+ ["reservations","Réservations",null]
+]},
+{k:"Nourriture et boissons",items:[
+ ["eau","Bouteilles d'eau/gourdes",c=>c.p.voiture==="O"?4:1],
+ ["soft","Soft",c=>c.p.voiture==="O"?4:0],
+ ["snack","Snack",1],
+ ["chewing","Chewing gum",1]
+]},
+{k:"Autres",items:[
+ ["corona","Masques Corona",c=>c.p.pandemie==="O"?3:0],
+ ["cash","Cash",null]
+]}
+];
+/* besoin brut d'un item (avec résolution des dépendances) */
+function needsFor(p, override){
+  const c=ctx(p), cache={}, rules={};
+  CATS.forEach(cat=>cat.items.forEach(it=>rules[it[0]]=it));
+  c.get=id=>{
+    if(id in cache) return cache[id];
+    const o=override&&override[id];
+    if(o!==undefined&&o!==null) return cache[id]=o;
+    const it=rules[id], r=it?it[2]:0;
+    return cache[id]= r==null?0 : typeof r==="function"? r(c) : r;
+  };
+  const out={};
+  Object.keys(rules).forEach(id=>out[id]=c.get(id));
+  out.ts_tot = (override&&override.ts_tot!=null)?override.ts_tot:(out.ts+out.ts_sport+out.ts_marche+out.polo);
+  return out;
+}
+function statut(need,packed,v){
+  if(!need) return "";
+  if(v) return "OK";
+  return need*0.8<=packed ? "OK":"NOK";
+}
+//#RULES-END
+
+/* ===== Stockage ===== */
+const KEY="valise.v1";
+const defParams=()=>({jours:8,saison:"Printemps",m1:"Soleil",m2:"Nuage",m3:"Pluie",piscine:"O",style:4,mer:"O",accompagne:"O",voiture:"O",avion:"O",prises:"O",machine:"N",joursMachine:7,sport:"O",pandemie:"N",camping:"O",rando:"O"});
+const newTrip=(name)=>({id:"t"+Date.now(),name,params:defParams(),packed:{},v:{},override:{},custom:[],closed:{}});
+let S=load();
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.trips&&s.trips.length)return s}catch(e){}
+  const t=newTrip("Mon voyage");return{trips:[t],cur:t.id,onlyTodo:false};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const T=()=>S.trips.find(t=>t.id===S.cur)||S.trips[0];
+
+/* ===== Calcul global ===== */
+function computeAll(t){
+  const base=needsFor(t.params,t.override);
+  const rows=[];
+  CATS.forEach(cat=>cat.items.forEach(it=>{
+    const id=it[0],need=base[id];
+    rows.push({id,cat:cat.k,name:it[1],type:it[3]||"",need,packed:t.packed[id]||0,v:!!t.v[id]});
+  }));
+  t.custom.forEach(ci=>{
+    const need=t.override[ci.id]!=null?t.override[ci.id]:ci.need;
+    rows.push({id:ci.id,cat:ci.cat,name:ci.name,type:"custom",need,packed:t.packed[ci.id]||0,v:!!t.v[ci.id]});
+  });
+  rows.forEach(r=>r.st=r.type==="total"?"":statut(r.need,r.packed,r.v));
+  return rows;
+}
+
+/* ===== UI ===== */
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function renderHeader(rows){
+  $("tripSel").innerHTML=S.trips.map(t=>`<option value="${t.id}" ${t.id===S.cur?"selected":""}>${esc(t.name)}</option>`).join("");
+  const ok=rows.filter(r=>r.st==="OK").length, ko=rows.filter(r=>r.st==="NOK").length;
+  const pct=ok+ko?Math.round(100*ok/(ok+ko)):0;
+  $("bar").style.width=pct+"%";
+  $("pct").textContent=`${pct} % (${ok}/${ok+ko})`;
+}
+
+function seg(key,vals){
+  const p=T().params;
+  return `<div class="seg">${vals.map(v=>`<button type="button" data-p="${key}" data-v="${v}" class="${p[key]===v?"on":""}">${v}</button>`).join("")}</div>`;
+}
+function sel(key,opts){
+  const p=T().params;
+  return `<select data-ps="${key}">${opts.map(o=>`<option ${p[key]===o?"selected":""}>${o}</option>`).join("")}</select>`;
+}
+function renderParams(){
+  const t=T(),p=t.params,c=ctx(p);
+  const yn=(k,l)=>`<div class="f"><label>${l}</label>${seg(k,["O","N"])}</div>`;
+  $("vParams").innerHTML=`
+  <div class="card"><h3>Le voyage</h3>
+    <div class="f"><label>Nom</label><input type="text" id="tname" value="${esc(t.name)}" style="font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--tx);width:60%"></div>
+    <div class="f"><label>Nombre de jours</label><input type="number" inputmode="numeric" min="1" max="60" id="jours" value="${p.jours}"></div>
+    <div class="f"><label>Saison</label>${sel("saison",["Hiver","Printemps","Été","Automne"])}</div>
+    <div class="f"><label>Météo</label><div class="meteo">${["m1","m2","m3"].map(k=>sel(k,["Soleil","Nuage","Pluie","Neige","Vent"])).join("")}</div></div>
+    <div class="f"><label>Bien habillé (${p.style}/10)</label><input type="range" min="0" max="10" step="1" id="style" value="${p.style}"></div>
+    <div class="eff">Jours effectifs utilisés pour les calculs : <b>${c.d}</b></div>
+  </div>
+  <div class="card"><h3>Destination &amp; transport</h3>
+    ${yn("mer","Mer")}${yn("piscine","Piscine")}${yn("camping","Camping")}${yn("rando","Rando")}${yn("sport","Sport")}
+    ${yn("voiture","Voyage en voiture")}${yn("avion","Voyage en avion")}${yn("accompagne","Accompagné")}
+  </div>
+  <div class="card"><h3>Divers</h3>
+    ${yn("prises","Prises standards")}${yn("machine","Machine à laver")}
+    ${p.machine==="O"?`<div class="f"><label># jours entre deux lessives</label><input type="number" inputmode="numeric" min="1" max="30" id="jm" value="${p.joursMachine}"></div>`:""}
+    ${yn("pandemie","Pandémie")}
+  </div>
+  <button class="btn p" id="goList" style="width:100%;padding:14px;font-size:16px">Voir la valise →</button>`;
+  $("vParams").querySelectorAll("button[data-p]").forEach(b=>b.onclick=()=>{p[b.dataset.p]=b.dataset.v;save();renderAll();});
+  $("vParams").querySelectorAll("select[data-ps]").forEach(s=>s.onchange=()=>{p[s.dataset.ps]=s.value;save();renderAll();});
+  $("jours").onchange=e=>{p.jours=Math.max(1,Math.min(60,parseInt(e.target.value)||1));save();renderAll();};
+  if($("jm"))$("jm").onchange=e=>{p.joursMachine=Math.max(1,Math.min(30,parseInt(e.target.value)||1));save();renderAll();};
+  $("style").oninput=e=>{p.style=+e.target.value;e.target.previousElementSibling.textContent=`Bien habillé (${p.style}/10)`;};
+  $("style").onchange=()=>{save();renderAll();};
+  $("tname").onchange=e=>{t.name=e.target.value.trim()||"Voyage";save();renderAll();};
+  $("goList").onclick=()=>tab(2);
+}
+
+function renderList(rows){
+  const t=T(),only=S.onlyTodo;
+  const cats=[...new Set(rows.map(r=>r.cat))];
+  let html=`<div class="tools">
+    <label class="toggle" style="margin:0"><input type="checkbox" id="onlyTodo" ${only?"checked":""}> À emballer seulement</label>
+    <label class="toggle" style="margin:0"><input type="checkbox" id="showZero" ${S.showZero?"checked":""}> Afficher les objets non requis</label>
+    <button id="share">Partager le reste</button><button id="reset">Tout décocher</button>
+  </div>`;
+  cats.forEach(cat=>{
+    let shown=rows.filter(r=>r.cat===cat);
+    if(only)shown=shown.filter(r=>r.st==="NOK");
+    else if(!S.showZero)shown=shown.filter(r=>r.need>0||r.packed>0);
+    const tracked=rows.filter(r=>r.cat===cat&&r.st);
+    const done=tracked.filter(r=>r.st==="OK").length;
+    const open=t.closed[cat]?"":"open";
+    html+=`<details class="card cat" data-cat="${esc(cat)}" ${open}><summary><span>${esc(cat)}</span><span class="c">${done}/${tracked.length}</span></summary>`;
+    if(!shown.length)html+=`<div class="empty">${only?"Tout est emballé ici 🎉":"Aucun objet requis"}</div>`;
+    shown.forEach(r=>{
+      const isTotal=r.type==="total";
+      html+=`<div class="row ${r.type==="sub"?"sub":""}" data-id="${esc(r.id)}">
+        <div class="n">${esc(r.name)}${r.st?`<span class="badge ${r.st==="OK"?"ok":"ko"}">${r.st}</span>`:""}
+          <small>${isTotal?"total des lignes ci-dessous":"besoin : "}${isTotal?"":`<button class="need" data-act="need">${r.need}</button>`}</small></div>
+        ${isTotal?`<div class="q" style="justify-self:end">${r.need}</div>`:`<div class="ctrl">
+          <button class="st" data-act="minus" aria-label="moins">−</button><span class="q">${r.packed}</span><button class="st" data-act="plus" aria-label="plus">+</button>
+          <button class="v ${r.v?"on":""}" data-act="v" aria-label="Validé">V</button></div>`}
+      </div>`;
+    });
+    html+=`<div class="f" style="justify-content:flex-end"><button class="btn" data-add="${esc(cat)}">＋ Ajouter un objet</button></div></details>`;
+  });
+  $("vList").innerHTML=html;
+  const L=$("vList");
+  L.querySelectorAll("details.cat").forEach(d=>d.addEventListener("toggle",()=>{t.closed[d.dataset.cat]=!d.open;save();}));
+  L.querySelectorAll(".row").forEach(row=>row.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-act]");if(!b)return;
+    const id=row.dataset.id,act=b.dataset.act;
+    if(act==="plus")t.packed[id]=(t.packed[id]||0)+1;
+    if(act==="minus")t.packed[id]=Math.max(0,(t.packed[id]||0)-1);
+    if(act==="v")t.v[id]=!t.v[id];
+    if(act==="need"){
+      const r=rows.find(x=>x.id===id);
+      const x=prompt(`Besoin pour « ${r.name} » (laisser vide pour revenir au calcul automatique)`,r.need);
+      if(x===null)return;
+      if(x.trim()==="")delete t.override[id];
+      else{const n=parseInt(x);if(!isNaN(n)&&n>=0)t.override[id]=n;}
+    }
+    save();renderAll(true);
+  }));
+  L.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{
+    const name=prompt("Nom de l'objet ?");if(!name)return;
+    const n=parseInt(prompt("Quantité nécessaire ?","1"));
+    t.custom.push({id:"c"+Date.now(),name:name.trim(),cat:b.dataset.add,need:isNaN(n)?1:n});
+    save();renderAll(true);
+  });
+  $("showZero").onchange=e=>{S.showZero=e.target.checked;save();renderAll(true);};
+  $("onlyTodo").onchange=e=>{S.onlyTodo=e.target.checked;save();renderAll(true);};
+  $("reset").onclick=()=>{if(confirm("Remettre toutes les quantités et cases V à zéro ?")){t.packed={};t.v={};save();renderAll(true);}};
+  $("share").onclick=()=>{
+    const todo=rows.filter(r=>r.st==="NOK").map(r=>`- ${r.name} (${Math.max(0,r.need-r.packed)})`);
+    const txt=`${t.name} — reste à emballer :\n`+(todo.join("\n")||"Tout est prêt !");
+    if(navigator.share)navigator.share({text:txt}).catch(()=>{});
+    else if(navigator.clipboard){navigator.clipboard.writeText(txt);alert("Liste copiée.");}
+    else prompt("Copie la liste :",txt);
+  };
+}
+
+let scrollKeep=0;
+function renderAll(keepScroll){
+  const y=window.scrollY;
+  const rows=computeAll(T());
+  renderHeader(rows);
+  if(!keepScroll||!$("vParams").children.length)renderParams();
+  renderList(rows);
+  if(keepScroll)window.scrollTo(0,y);
+}
+function tab(n){
+  $("t1").classList.toggle("on",n===1);$("t2").classList.toggle("on",n===2);
+  $("vParams").classList.toggle("hide",n!==1);$("vList").classList.toggle("hide",n!==2);
+  window.scrollTo(0,0);
+}
+$("t1").onclick=()=>{renderParams();tab(1)};$("t2").onclick=()=>tab(2);
+
+/* ===== Voyages ===== */
+$("tripSel").onchange=e=>{S.cur=e.target.value;save();renderAll();};
+$("tripNew").onclick=()=>{
+  const n=prompt("Nom du nouveau voyage ?","Nouveau voyage");if(!n)return;
+  const t=newTrip(n.trim());S.trips.push(t);S.cur=t.id;save();renderAll();tab(1);
+};
+$("tripMenu").onclick=()=>{
+  const c=prompt("Tape :\n1 = dupliquer ce voyage\n2 = supprimer ce voyage\n3 = exporter (copie JSON)\n4 = importer (coller JSON)","");
+  const t=T();
+  if(c==="1"){const d=JSON.parse(JSON.stringify(t));d.id="t"+Date.now();d.name=t.name+" (copie)";d.packed={};d.v={};S.trips.push(d);S.cur=d.id;}
+  else if(c==="2"){if(S.trips.length>1&&confirm(`Supprimer « ${t.name} » ?`)){S.trips=S.trips.filter(x=>x!==t);S.cur=S.trips[0].id;}else if(S.trips.length<=1)alert("Il faut garder au moins un voyage.");}
+  else if(c==="3"){const j=JSON.stringify(S);if(navigator.share)navigator.share({text:j}).catch(()=>{});else if(navigator.clipboard){navigator.clipboard.writeText(j);alert("Données copiées.");}else prompt("Copie :",j);}
+  else if(c==="4"){const j=prompt("Colle le JSON exporté :");if(j){try{const o=JSON.parse(j);if(o.trips&&o.trips.length){S=o;}else alert("Format inconnu.");}catch(e){alert("JSON invalide.");}}}
+  save();renderAll();
+};
+
+renderAll();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
